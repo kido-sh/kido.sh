@@ -1,0 +1,283 @@
+{
+  "id": "gb10",
+  "order": 30,
+  "name": "GB10",
+  "subtitle": "Blackwell",
+  "vendor": "NVIDIA",
+  "gpu": "NVIDIA GB10 (Blackwell)",
+  "cpu": "10x Cortex-X925 + 10x Cortex-A725",
+  "arch": "ARMv9.2-A (GICv3)",
+  "driver": "NVIDIA 580.178.04, Vulkan 1.4.312",
+  "kernel": "Linux 7.0.0-1024-nvidia (nvidia + KVM)",
+  "verification": {
+    "status": "Verified"
+  },
+  "trademarks": [
+    "NVIDIA is a trademark and/or registered trademark of NVIDIA Corporation in the U.S. and other countries."
+  ],
+  "capabilities": {
+    "verification_status": {
+      "status": "native",
+      "value": "Verified",
+      "detail": "Live Metal compute, .metallib AIR, and async pipeline verified"
+    },
+    "metal_api_level": {
+      "status": "native",
+      "value": "Metal 3 Compute",
+      "detail": "Core compute, blit, function constants, .metallib AIR, async queues"
+    },
+    "effective_gpu_family": {
+      "status": "hw_ready",
+      "value": "Apple9/Apple10 (Compute)",
+      "detail": "Estimated from probed Vulkan limits and shader features"
+    },
+    "vulkan_driver": {
+      "status": "native",
+      "value": "NVIDIA 580.178.04, Vulkan 1.4",
+      "detail": "Conformance 1.4.1.3"
+    },
+    "max_threads_per_tg": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 1024,
+      "value": "1024",
+      "detail": "1024 x 1024 x 64 compute workgroup"
+    },
+    "max_tg_memory": {
+      "status": "hw_ready",
+      "pass_status": "hw_ready",
+      "fail_status": "hw_limit",
+      "numeric": 48,
+      "value": "48 KB",
+      "detail": "49,152 bytes maxComputeSharedMemorySize"
+    },
+    "buffer_arg_slots": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "emulatable",
+      "numeric": 1048576,
+      "value": "31 (HW: 1,048,576)",
+      "detail": "Exceeds Apple2+ direct slot limit"
+    },
+    "max_texture_2d": {
+      "status": "hw_ready",
+      "pass_status": "hw_ready",
+      "fail_status": "hw_limit",
+      "numeric": 32768,
+      "value": "32,768 px",
+      "detail": "Hardware maxImageDimension2D"
+    },
+    "max_viewports": {
+      "status": "hw_ready",
+      "pass_status": "hw_ready",
+      "fail_status": "hw_limit",
+      "numeric": 16,
+      "value": "16",
+      "detail": "Hardware maxViewports"
+    },
+    "max_msaa_samples": {
+      "status": "hw_ready",
+      "pass_status": "hw_ready",
+      "fail_status": "hw_limit",
+      "numeric": 8,
+      "value": "8x",
+      "detail": "Hardware framebufferColorSampleCounts"
+    },
+    "function_specialization": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Lowered to Vulkan specialization constants"
+    },
+    "fp16_compute": {
+      "status": "native",
+      "value": "Native FP16",
+      "detail": "shaderFloat16 and storageBuffer16BitAccess"
+    },
+    "int8_storage": {
+      "status": "native",
+      "value": "Native Int8",
+      "detail": "shaderInt8 and storageBuffer8BitAccess"
+    },
+    "etc2_astc": {
+      "status": "hw_ready",
+      "value": "ETC2, ASTC LDR",
+      "detail": "Probed from Vulkan physical device texture compression features"
+    },
+    "pvrtc_formats": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "Apple/PowerVR proprietary format"
+    },
+    "int64_math": {
+      "status": "native",
+      "value": "Native Int64",
+      "detail": "shaderInt64 = true"
+    },
+    "indirect_dispatch": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Backed by vkCmdDispatchIndirect"
+    },
+    "binary_archives": {
+      "status": "software",
+      "value": "Sandboxed AIR to SPIR-V",
+      "detail": "kido LLVM AIR translator"
+    },
+    "tessellation": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "tessellationShader = true"
+    },
+    "quad_permute": {
+      "status": "native",
+      "value": "Subgroup 32, QUAD",
+      "detail": "Hardware quad subgroup operations"
+    },
+    "nonuniform_tg": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "dispatchThreads bounds-clamped in shader/worker"
+    },
+    "apple_tbdr": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "Apple-proprietary TBDR tile memory and raster order groups"
+    },
+    "argument_buffers_t2": {
+      "status": "hw_ready",
+      "value": "BDA and Bindless",
+      "detail": "bufferDeviceAddress = true"
+    },
+    "simd_permute_ballot": {
+      "status": "native",
+      "value": "SHUFFLE and BALLOT",
+      "detail": "Hardware subgroup shuffle, relative shuffle, and ballot"
+    },
+    "bfloat16": {
+      "status": "hw_ready",
+      "value": "Native BFloat16",
+      "detail": "shaderBFloat16Type = true"
+    },
+    "sparse_textures": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "Hardware sparseAddressSpaceSize > 0"
+    },
+    "ray_tracing": {
+      "status": "hw_ready",
+      "value": "Ray query in HW",
+      "detail": "VK_KHR_ray_query supported"
+    },
+    "simd_reduction": {
+      "status": "native",
+      "value": "ARITHMETIC and VOTE",
+      "detail": "Hardware subgroup arithmetic reductions and clustered ops"
+    },
+    "simdgroup_matrix": {
+      "status": "hw_ready",
+      "value": "Cooperative Matrix",
+      "detail": "VK_KHR_cooperative_matrix, M=16 shapes only"
+    },
+    "float_atomics": {
+      "status": "hw_ready",
+      "value": "Native float atomics",
+      "detail": "shaderBufferFloat32AtomicAdd = true"
+    },
+    "acq_rel_atomics": {
+      "status": "hw_ready",
+      "value": "Vulkan Memory Model",
+      "detail": "vulkanMemoryModel and deviceScope = true"
+    },
+    "mesh_shading": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "VK_EXT_mesh_shader supported"
+    },
+    "m4_argument_tables": {
+      "status": "hw_ready",
+      "value": "Bindless descriptor table",
+      "detail": "Mappable via descriptor indexing and bufferDeviceAddress"
+    },
+    "m4_command_allocators": {
+      "status": "emulatable",
+      "value": "Host allocator mapping",
+      "detail": "Implementable over VkCommandPool"
+    },
+    "m4_command_barriers": {
+      "status": "hw_ready",
+      "value": "Vulkan sync2 barriers",
+      "detail": "Mappable to vkCmdPipelineBarrier2"
+    },
+    "m4_tensors_ml": {
+      "status": "hw_ready",
+      "value": "Cooperative matrix kernels",
+      "detail": "Backed by hardware matrix units"
+    },
+    "m4_counter_heaps": {
+      "status": "hw_ready",
+      "value": "VkQueryPool timestamps",
+      "detail": "64-bit hardware timestamp queries present"
+    },
+    "simd_rotate": {
+      "status": "hw_ready",
+      "value": "ROTATE supported",
+      "detail": "SUBGROUP_FEATURE_ROTATE_BIT present"
+    },
+    "m4_placement_sparse": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "Hardware sparse binding present"
+    },
+    "bc_compression": {
+      "status": "hw_ready",
+      "value": "BC1-BC7 in HW",
+      "detail": "textureCompressionBC = true"
+    },
+    "atomics_64bit": {
+      "status": "hw_ready",
+      "value": "Full Int64 atomics",
+      "detail": "Buffer, shared, and image 64-bit integer atomics"
+    },
+    "sampler_minmax": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "samplerFilterMinmax = true"
+    },
+    "depth_bounds": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "depthBounds = true"
+    },
+    "fp32_denormals": {
+      "status": "hw_limit",
+      "value": "Not guaranteed",
+      "detail": "shaderDenormPreserveFloat32 = false"
+    },
+    "zero_copy_tier": {
+      "status": "native",
+      "value": "external_memory_host (Tier 2)",
+      "detail": "Zero-copy host pointer import (align 4096 B)"
+    },
+    "dma_coherency": {
+      "status": "native",
+      "value": "Hardware DMA coherent",
+      "detail": "Coherent SoC; no cache maintenance required"
+    },
+    "async_pipeline": {
+      "status": "native",
+      "value": "4-slot async ring",
+      "detail": "Up to 1.97x speedup over synchronous commits"
+    },
+    "hw_timestamps": {
+      "status": "native",
+      "value": "64-bit HW timestamps",
+      "detail": "1.00 ns period via VkQueryPool"
+    },
+    "measured_utilization": {
+      "status": "hw_ready",
+      "value": "Not benchmarked",
+      "detail": "kido pipeline benchmark not in the repo"
+    }
+  }
+}
