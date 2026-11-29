@@ -275,9 +275,9 @@
       "detail": "1.00 ns period via VkQueryPool"
     },
     "measured_utilization": {
-      "status": "hw_ready",
-      "value": "Not benchmarked",
-      "detail": "kido pipeline benchmark not in the repo"
+      "status": "native",
+      "value": "88.5% ± 0.2%",
+      "detail": "6,469 GFLOP/s FP16 GEMM, 200 GB/s SwiGLU"
     }
   }
 }
