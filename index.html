@@ -447,7 +447,7 @@ No root needed
 <div class="try-copy">
 <div class="try-head">
 <h2 id="try-heading">Try kido</h2>
-<span class="pill pill-neutral">v0.6.0</span>
+<span class="pill pill-neutral">v0.7.0</span>
 </div>
 <p class="try-lede">One command on Apple Silicon or ARM64 Linux. Then run <button type="button" class="icopy" data-copy-text="kido setup" aria-label="Copy command: kido setup">kido setup<span class="ic-ico" aria-hidden="true"><svg class="ic-c" width="11" height="11"><use href="#i-cp"/></svg><svg class="ic-k" width="11" height="11"><use href="#i-ck"/></svg></span></button> to pull the 30&nbsp;MB Darwin base image.</p>
 <div class="try-actions">
@@ -465,6 +465,7 @@ No root needed
 </div>
 <div class="try-status">
 <p class="try-note">Commands, the image format and the guest agent protocol may change before 1.0. See the <a href="https://github.com/kido-sh/kido#readme">README</a> for setup, the security model and current limits.</p>
+<p class="try-note" style="margin-top:8px"><strong>Why open-source Darwin?</strong> KidoDarwin is built from source out of Apple's published open-source Darwin code (XNU, dyld, libSystem, launchd) plus our own open-source drivers and userland, with no proprietary macOS binaries or IPSW images. Booting proprietary macOS on non-Apple ARM boards can be fun for personal experiments, but Apple's macOS license only permits running it on Apple-branded hardware, making that approach too risky for commercial or production use. Every component's license is listed in <a href="https://github.com/kido-sh/darwin/blob/main/LICENSING.md">LICENSING.md</a>.</p>
 </div>
 </div>
 </section>
