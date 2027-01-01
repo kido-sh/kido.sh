@@ -1,0 +1,296 @@
+{
+  "id": "tegra194-xavier-nvgpu",
+  "order": 35,
+  "name": "Jetson AGX Xavier",
+  "subtitle": "Volta GV11B (nvgpu)",
+  "vendor": "NVIDIA",
+  "gpu": "NVIDIA Tegra Xavier (Volta GV11B, nvgpu)",
+  "cpu": "8x NVIDIA Carmel (ARMv8.2-A)",
+  "arch": "ARMv8.2-A (GICv2/GICv3, KVM)",
+  "driver": "NVIDIA L4T 35.6.4, Vulkan 1.3.212",
+  "kernel": "Linux 5.10-tegra (nvgpu + KVM)",
+  "cpu_meta": {
+    "title": "NVIDIA Jetson AGX Xavier",
+    "subtitle": "NVIDIA Tegra194 (Carmel)",
+    "topology_note": "8 homogeneous NVIDIA Carmel cores, 32 GiB unified RAM",
+    "arch_note": "ARMv8.2-A with KVM and PMUv3; no HW PAuth",
+    "kernel_note": "KidoDarwin and kido-vk-worker Vulkan 1.3 verified on L4T R35.6.4"
+  },
+  "verification": {
+    "status": "Verified"
+  },
+  "trademarks": [
+    "Jetson is a trademark and/or registered trademark of NVIDIA Corporation in the U.S. and other countries."
+  ],
+  "capabilities": {
+    "verification_status": {
+      "status": "native",
+      "value": "Verified",
+      "detail": "Live kido-vk-worker Vulkan 1.3 compute, graphics (A1 to G2), BC1-BC7, and 78.8 us sync commits verified on nvgpu"
+    },
+    "metal_api_level": {
+      "status": "native",
+      "value": "Metal 3 Graphics + Compute",
+      "detail": "Core compute, dynamic rendering, textures, blit, .metallib AIR, and zero-copy external_memory_host verified"
+    },
+    "effective_gpu_family": {
+      "status": "native",
+      "value": "Apple7/Apple8 (Graphics + Compute)",
+      "detail": "32-lane Volta warp, 48 KB shared mem, 1,536 threads/TG, HW BC1-BC7; no HW ray query or bfloat16 on Volta"
+    },
+    "vulkan_driver": {
+      "status": "native",
+      "value": "NVIDIA L4T 35.6.4, Vulkan 1.3",
+      "detail": "Conformance 1.3.1.1 (Vulkan 1.3.212, nvgpu /dev/nvhost-gpu)"
+    },
+
+    "max_threads_per_tg": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 1536,
+      "value": "1536",
+      "detail": "1,536 maxComputeWorkGroupInvocations (exceeds Apple4+ 1024)"
+    },
+    "max_tg_memory": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 48,
+      "value": "48 KB",
+      "detail": "49,152 bytes maxComputeSharedMemorySize"
+    },
+    "buffer_arg_slots": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 1048576,
+      "value": "31 (HW: 1,048,576)",
+      "detail": "Exceeds Apple2+ direct slot limit; 4 GiB maxStorageBufferRange"
+    },
+    "max_texture_2d": {
+      "status": "hw_ready",
+      "pass_status": "hw_ready",
+      "fail_status": "hw_limit",
+      "numeric": 32768,
+      "value": "32,768 px",
+      "detail": "Volta maxImageDimension2D = 32,768 px (meets Apple10+)"
+    },
+    "max_viewports": {
+      "status": "hw_ready",
+      "pass_status": "hw_ready",
+      "fail_status": "hw_limit",
+      "numeric": 16,
+      "value": "16",
+      "detail": "Hardware maxViewports = 16 (meets Apple5+)"
+    },
+    "max_msaa_samples": {
+      "status": "hw_ready",
+      "pass_status": "hw_ready",
+      "fail_status": "hw_limit",
+      "numeric": 8,
+      "value": "8x",
+      "detail": "1/2/4/8x MSAA in hardware"
+    },
+
+    "function_specialization": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Lowered to Vulkan specialization constants"
+    },
+    "fp16_compute": {
+      "status": "native",
+      "value": "Native FP16",
+      "detail": "shaderFloat16 and storageBuffer16BitAccess = true"
+    },
+    "int8_storage": {
+      "status": "hw_ready",
+      "value": "Native Int8",
+      "detail": "shaderInt8 and storageBuffer8BitAccess = true"
+    },
+    "etc2_astc": {
+      "status": "hw_ready",
+      "value": "ETC2, ASTC LDR",
+      "detail": "Tegra Volta hardware ETC2 and ASTC LDR support"
+    },
+    "pvrtc_formats": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "Apple/PowerVR proprietary format"
+    },
+    "int64_math": {
+      "status": "native",
+      "value": "Native Int64",
+      "detail": "shaderInt64 = true"
+    },
+    "indirect_dispatch": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Backed by vkCmdDispatchIndirect"
+    },
+    "binary_archives": {
+      "status": "software",
+      "value": "Sandboxed AIR to SPIR-V",
+      "detail": "Pure-Rust air2 verified on Tegra194 nvgpu with 0 validation errors"
+    },
+    "tessellation": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "tessellationShader = true"
+    },
+    "quad_permute": {
+      "status": "native",
+      "value": "Subgroup 32, QUAD",
+      "detail": "Native 32-lane warp matching Apple GPU SIMD width (subgroupSizeControl=true)"
+    },
+    "nonuniform_tg": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "dispatchThreads bounds-clamped in shader/worker"
+    },
+    "apple_tbdr": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "Apple-proprietary TBDR tile memory and raster order groups"
+    },
+
+    "argument_buffers_t2": {
+      "status": "native",
+      "value": "BDA and Push Desc",
+      "detail": "bufferDeviceAddress and VK_KHR_push_descriptor (32 max) verified live"
+    },
+    "simd_permute_ballot": {
+      "status": "native",
+      "value": "SHUFFLE and BALLOT",
+      "detail": "Native 32-lane warp shuffle, relative shuffle, and ballot"
+    },
+    "bfloat16": {
+      "status": "emulatable",
+      "value": "Software lowering",
+      "detail": "No HW bfloat16 on Volta GV11B; lowered via FP32"
+    },
+    "sparse_textures": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "Hardware sparse memory binding supported"
+    },
+    "ray_tracing": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "No hardware RT cores on Volta GV11B"
+    },
+
+    "simd_reduction": {
+      "status": "native",
+      "value": "ARITHMETIC and VOTE",
+      "detail": "Hardware 32-lane warp arithmetic reductions and ballot"
+    },
+    "simdgroup_matrix": {
+      "status": "native",
+      "value": "Warp32 shuffle lowering",
+      "detail": "Native 32-lane shuffle lowering active on Volta"
+    },
+    "float_atomics": {
+      "status": "hw_ready",
+      "value": "Native float atomics",
+      "detail": "Hardware FP32 atomicAdd on Volta"
+    },
+    "acq_rel_atomics": {
+      "status": "hw_ready",
+      "value": "Vulkan Memory Model",
+      "detail": "vulkanMemoryModel = true"
+    },
+    "mesh_shading": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "No hardware mesh shader pipeline on Volta GV11B"
+    },
+    "m4_argument_tables": {
+      "status": "hw_ready",
+      "value": "Bindless descriptor table",
+      "detail": "Mappable via descriptor indexing and bufferDeviceAddress"
+    },
+    "m4_command_allocators": {
+      "status": "emulatable",
+      "value": "Host allocator mapping",
+      "detail": "Implementable in kido-vk-worker over VkCommandPool"
+    },
+    "m4_command_barriers": {
+      "status": "native",
+      "value": "Vulkan sync2 barriers",
+      "detail": "synchronization2 verified on L4T 35.6.4 Vulkan 1.3.212"
+    },
+    "m4_tensors_ml": {
+      "status": "emulatable",
+      "value": "Compute shader lowering",
+      "detail": "Lowered to FP16/FP32 compute shaders over Vulkan"
+    },
+    "m4_counter_heaps": {
+      "status": "native",
+      "value": "VkQueryPool timestamps",
+      "detail": "64-bit hardware timestamp queries present"
+    },
+
+    "simd_rotate": {
+      "status": "emulatable",
+      "value": "Shuffle lowering",
+      "detail": "Lowered via native 32-lane subgroup shuffle"
+    },
+    "m4_placement_sparse": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "Hardware sparse memory binding supported"
+    },
+    "bc_compression": {
+      "status": "native",
+      "value": "BC1-BC7 in HW",
+      "detail": "textureCompressionBC = true verified on nvgpu"
+    },
+    "atomics_64bit": {
+      "status": "hw_ready",
+      "value": "Full Int64 atomics",
+      "detail": "64-bit integer buffer and shared atomics"
+    },
+    "sampler_minmax": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "samplerFilterMinmax = true"
+    },
+    "depth_bounds": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "depthBounds = true"
+    },
+    "fp32_denormals": {
+      "status": "hw_ready",
+      "value": "Preserved in HW",
+      "detail": "Hardware FP32 denormal preservation"
+    },
+
+    "zero_copy_tier": {
+      "status": "native",
+      "value": "external_memory_host (Tier 2)",
+      "detail": "VK_EXT_external_memory_host zero-copy verified (staging_copy_bytes=0; L4T 5.10 lacks /dev/udmabuf)"
+    },
+    "dma_coherency": {
+      "status": "native",
+      "value": "Hardware DMA coherent",
+      "detail": "DT gv11b/dma-coherent verified with live 4-round L1-hot GPU coherency test"
+    },
+    "async_pipeline": {
+      "status": "native",
+      "value": "Multi-slot async ring",
+      "detail": "12-slot ring, push_desc_hits=65, 2,199 cached pipeline/descriptor skips verified"
+    },
+    "hw_timestamps": {
+      "status": "native",
+      "value": "64-bit HW timestamps",
+      "detail": "Hardware GPU timestamps via VkQueryPool"
+    },
+    "measured_utilization": {
+      "status": "native",
+      "value": "78.8 us / sync commit",
+      "detail": "Marginal 16-dispatch SAXPY sync commit 78.8 us (~4.9 us/dispatch), 0 mismatches"
+    }
+  }
+}

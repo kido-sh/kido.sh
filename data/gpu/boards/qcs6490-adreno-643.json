@@ -1,0 +1,297 @@
+{
+  "id": "qcs6490-adreno-643",
+  "order": 8,
+  "name": "QCS6490",
+  "subtitle": "Adreno 643 (Turnip)",
+  "vendor": "Qualcomm / Radxa",
+  "gpu": "Qualcomm Adreno 643 (Mesa Turnip)",
+  "cpu": "4x Cortex-A78 + 4x Cortex-A55",
+  "arch": "ARMv8.2-A (GICv3, EL2 VHE)",
+  "driver": "Mesa 26.2.7 Turnip, Vulkan 1.3.354",
+  "kernel": "Linux 7.0 (msm + KVM)",
+  "cpu_meta": {
+    "title": "Radxa Dragon Q6A",
+    "subtitle": "Qualcomm QCS6490",
+    "topology_note": "Auto-pins guest vCPUs to homogeneous 4x Cortex-A78 cluster",
+    "arch_note": "19.2 MHz CNTFRQ auto-scaled to 24 MHz; 40-bit IPA, TGran16; no HW PAuth",
+    "kernel_note": "KidoDarwin native; full macOS 27 (vma2) via vma2-xlate EL1 shim"
+  },
+  "verification": {
+    "status": "Verified"
+  },
+  "trademarks": [
+    "Qualcomm and Adreno are trademarks or registered trademarks of Qualcomm Incorporated.",
+    "Radxa is a trademark of Radxa Computer (Shenzhen) Co., Ltd."
+  ],
+  "capabilities": {
+    "verification_status": {
+      "status": "native",
+      "value": "Verified",
+      "detail": "Live KidoDarwin and Full-SIP macOS 27 (vma2) Metal 3 Graphics + Compute verified (11/11 Geekbench 7 Metal, 0 VVL errors)"
+    },
+    "metal_api_level": {
+      "status": "native",
+      "value": "Metal 3 Graphics + Compute",
+      "detail": "Render passes, dynamic rendering local-read, textures, blit, compute, .metallib AIR, and HW BC1-BC7 verified"
+    },
+    "effective_gpu_family": {
+      "status": "native",
+      "value": "Apple7/Apple8 (Graphics + Compute)",
+      "detail": "64/128-lane subgroup partitioning, 16 viewports, 16K textures, HW BC/ETC2/ASTC; no HW ray query, coop matrix, or bfloat16"
+    },
+    "vulkan_driver": {
+      "status": "native",
+      "value": "Mesa 26.2.7 Turnip, Vulkan 1.3",
+      "detail": "Vulkan 1.3.354 (Mesa upstream freedreno/turnip, ir3 compiler)"
+    },
+
+    "max_threads_per_tg": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 1024,
+      "value": "1024",
+      "detail": "1024 x 1024 x 64 compute workgroup"
+    },
+    "max_tg_memory": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 32,
+      "value": "32 KB",
+      "detail": "32,768 bytes maxComputeSharedMemorySize"
+    },
+    "buffer_arg_slots": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 16777216,
+      "value": "31 (HW: 16M bindless)",
+      "detail": "Exceeds Apple2+ direct slot limit; 128 MiB SSBO range bypassed cleanly via BDA"
+    },
+    "max_texture_2d": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 16384,
+      "value": "16,384 px",
+      "detail": "Meets Apple3 to Apple9 (Apple10+ requires 32,768 px)"
+    },
+    "max_viewports": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 16,
+      "value": "16",
+      "detail": "Hardware maxViewports = 16 (meets Apple5+)"
+    },
+    "max_msaa_samples": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 4,
+      "value": "4x",
+      "detail": "1/2/4x MSAA in hardware (Apple10+ requires 8x)"
+    },
+
+    "function_specialization": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Lowered to Vulkan specialization constants"
+    },
+    "fp16_compute": {
+      "status": "native",
+      "value": "Native FP16",
+      "detail": "shaderFloat16 and storageBuffer16BitAccess = true"
+    },
+    "int8_storage": {
+      "status": "emulatable",
+      "value": "Int8 ALU / BDA 32-bit RMW",
+      "detail": "shaderInt8 = true; storageBuffer8BitAccess = false (coalesced 4B uchar4 BDA active in air2)"
+    },
+    "etc2_astc": {
+      "status": "hw_ready",
+      "value": "ETC2, ASTC LDR/HDR",
+      "detail": "textureCompressionETC2, ASTC_LDR, and ASTC_HDR = true in hardware"
+    },
+    "pvrtc_formats": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "Apple/PowerVR proprietary format"
+    },
+    "int64_math": {
+      "status": "native",
+      "value": "Native Int64",
+      "detail": "shaderInt64 = true"
+    },
+    "indirect_dispatch": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Backed by vkCmdDispatchIndirect (with 65,535-WG chunked dispatch support)"
+    },
+    "binary_archives": {
+      "status": "software",
+      "value": "Sandboxed AIR to SPIR-V",
+      "detail": "Pure-Rust air2-spirv verified with macOS 27 graphics and compute .metallib (0 VVL errors)"
+    },
+    "tessellation": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "tessellationShader = true in Turnip"
+    },
+    "quad_permute": {
+      "status": "native",
+      "value": "Subgroup 64/128, QUAD",
+      "detail": "Branchless 32-lane Apple SIMDgroup partitioning over 64/128-lane Turnip subgroups"
+    },
+    "nonuniform_tg": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "dispatchThreads bounds-clamped in shader/worker"
+    },
+    "apple_tbdr": {
+      "status": "hw_ready",
+      "value": "Raster-order local-read",
+      "detail": "VK_EXT_rasterization_order_attachment_access and dynamic_rendering_local_read verified 10/10"
+    },
+
+    "argument_buffers_t2": {
+      "status": "native",
+      "value": "BDA and 16M Bindless",
+      "detail": "bufferDeviceAddress and descriptor indexing verified (1,680 MiB private BDA compute)"
+    },
+    "simd_permute_ballot": {
+      "status": "native",
+      "value": "SHUFFLE and BALLOT",
+      "detail": "64-bit ballot and branchless 32-lane shuffle/reduce verified bit-exact"
+    },
+    "bfloat16": {
+      "status": "emulatable",
+      "value": "Software lowering",
+      "detail": "No HW bfloat16 on Adreno 643; lowered via FP32 in air2"
+    },
+    "sparse_textures": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "sparseBinding supported in Turnip"
+    },
+    "ray_tracing": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "No hardware ray-query units on Adreno 643"
+    },
+
+    "simd_reduction": {
+      "status": "native",
+      "value": "ARITHMETIC and VOTE",
+      "detail": "Hardware subgroup arithmetic reductions and clustered ops verified"
+    },
+    "simdgroup_matrix": {
+      "status": "native",
+      "value": "Coalesced shuffle lowering",
+      "detail": "No VK_KHR_cooperative_matrix; vec2-coalesced 8x8 MMA lowering verified max_err = 0.000000"
+    },
+    "float_atomics": {
+      "status": "emulatable",
+      "value": "32-bit CAS emulation",
+      "detail": "Emulated via atomicCompSwap loop"
+    },
+    "acq_rel_atomics": {
+      "status": "hw_ready",
+      "value": "Vulkan Memory Model",
+      "detail": "vulkanMemoryModel and deviceScope = true"
+    },
+    "mesh_shading": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "No hardware mesh shader pipeline on Adreno 643"
+    },
+    "m4_argument_tables": {
+      "status": "hw_ready",
+      "value": "Bindless descriptor table",
+      "detail": "Mappable via descriptor indexing and bufferDeviceAddress"
+    },
+    "m4_command_allocators": {
+      "status": "emulatable",
+      "value": "Host allocator mapping",
+      "detail": "Implementable in kido-vk-worker over VkCommandPool"
+    },
+    "m4_command_barriers": {
+      "status": "native",
+      "value": "Vulkan sync2 barriers",
+      "detail": "Verified with VK_KHRONOS_VALIDATION_VALIDATE_SYNC=true (0 SyncVal hazards)"
+    },
+    "m4_tensors_ml": {
+      "status": "emulatable",
+      "value": "Compute shader lowering",
+      "detail": "Lowered to FP16/FP32 compute shaders over Vulkan"
+    },
+    "m4_counter_heaps": {
+      "status": "native",
+      "value": "VkQueryPool timestamps",
+      "detail": "64-bit hardware timestamp queries verified"
+    },
+
+    "simd_rotate": {
+      "status": "hw_ready",
+      "value": "ROTATE supported",
+      "detail": "VK_KHR_shader_subgroup_rotate supported in Turnip"
+    },
+    "m4_placement_sparse": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "Hardware sparse memory binding supported"
+    },
+    "bc_compression": {
+      "status": "native",
+      "value": "BC1-BC7 in HW",
+      "detail": "textureCompressionBC = true; HW vs SW BC6H/BC7 bit-exact (0.000000 diff)"
+    },
+    "atomics_64bit": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "64-bit integer buffer atomics supported"
+    },
+    "sampler_minmax": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "samplerFilterMinmax = true"
+    },
+    "depth_bounds": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "depthBounds = true"
+    },
+    "fp32_denormals": {
+      "status": "hw_ready",
+      "value": "Preserved in HW",
+      "detail": "shaderDenormPreserveFloat32 = true"
+    },
+
+    "zero_copy_tier": {
+      "status": "native",
+      "value": "udmabuf (Tier 1)",
+      "detail": "Zero-copy udmabuf + VK_EXT_external_memory_dma_buf verified with EL0 parallel PoC sync"
+    },
+    "dma_coherency": {
+      "status": "native",
+      "value": "Non-coherent (EL0 sync)",
+      "detail": "dma_coherent=0; parallel ARM64 EL0 dc cvac/civac PoC cache maintenance active"
+    },
+    "async_pipeline": {
+      "status": "native",
+      "value": "Multi-slot async ring",
+      "detail": "0.082 to 0.093 ms p50 sync CB; PBGRA_Xgfc cache 3,818 ms cold / 0.04 ms warm"
+    },
+    "hw_timestamps": {
+      "status": "native",
+      "value": "64-bit HW timestamps",
+      "detail": "Hardware GPU timestamps via VkQueryPool"
+    },
+    "measured_utilization": {
+      "status": "native",
+      "value": "98.3% to 99.0%",
+      "detail": "213.0 GFLOP/s FP16 GEMM, 18.0 GB/s SwiGLU, 11/11 macOS 27 Geekbench 7 Metal (1,282)"
+    }
+  }
+}

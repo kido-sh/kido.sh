@@ -1,0 +1,290 @@
+{
+  "id": "i9-13900h-iris-xe-anv",
+  "order": 60,
+  "include_in_cpu_table": false,
+  "name": "Core i9-13900H",
+  "subtitle": "Intel Iris Xe (ANV)",
+  "vendor": "Intel",
+  "gpu": "Intel Iris Xe Graphics (Gen12.2 RPL-P, Mesa ANV)",
+  "cpu": "Intel Core i9-13900H (14C/20T 6P+8E)",
+  "arch": "x86_64 (Intel VMX KVM, AVX2)",
+  "driver": "Mesa 26.2.4 ANV, Vulkan 1.4.354",
+  "kernel": "Linux 7.0 (i915 + KVM)",
+  "verification": {
+    "status": "Verified"
+  },
+  "trademarks": [
+    "Intel, Intel Core, and Intel Iris are trademarks of Intel Corporation or its subsidiaries."
+  ],
+  "capabilities": {
+    "verification_status": {
+      "status": "native",
+      "value": "Verified",
+      "detail": "Live kido-vk-worker Metal 3 + 4.0/4.1 compute, graphics, 10/10 compositor parity, and HW BC1-BC7 verified with 0 VVL errors"
+    },
+    "metal_api_level": {
+      "status": "native",
+      "value": "Metal 3 Graphics + Compute",
+      "detail": "Compute, dynamic rendering local-read, 10/10 compositor parity, HW BC1-BC7, SIMD32 control, and udmabuf zero-copy verified"
+    },
+    "effective_gpu_family": {
+      "status": "native",
+      "value": "Apple7/Apple8 (Graphics + Compute)",
+      "detail": "48 KB shared mem, pinned SIMD32, 16 viewports, 8x MSAA, HW BC1-BC7; no HW ray query, coop matrix, or bfloat16 on Gen12.2"
+    },
+    "vulkan_driver": {
+      "status": "native",
+      "value": "Mesa 26.2.4 ANV, Vulkan 1.4",
+      "detail": "Conformance 1.4.0.0 (Vulkan 1.4.354, i915 + Mesa ANV)"
+    },
+
+    "max_threads_per_tg": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 1024,
+      "value": "1024",
+      "detail": "1024 x 1024 x 1024 compute workgroup"
+    },
+    "max_tg_memory": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 48,
+      "value": "48 KB",
+      "detail": "49,152 bytes SLM maxComputeSharedMemorySize"
+    },
+    "buffer_arg_slots": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 1048576,
+      "value": "31 (HW: 1,048,576+)",
+      "detail": "Exceeds Apple2+ direct slot limit; 4 GiB maxStorageBufferRange"
+    },
+    "max_texture_2d": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 16384,
+      "value": "16,384 px",
+      "detail": "Meets Apple3 to Apple9 (Apple10+ requires 32,768 px)"
+    },
+    "max_viewports": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 16,
+      "value": "16",
+      "detail": "Hardware maxViewports = 16 (meets Apple5+)"
+    },
+    "max_msaa_samples": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 8,
+      "value": "8x",
+      "detail": "1/2/4/8x MSAA in hardware; 4x MSAA sample_id + depth resolve verified"
+    },
+
+    "function_specialization": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Lowered to Vulkan specialization constants"
+    },
+    "fp16_compute": {
+      "status": "native",
+      "value": "Native FP16",
+      "detail": "shaderFloat16, storageBuffer16BitAccess, and uniformAndStorageBuffer16BitAccess = true"
+    },
+    "int8_storage": {
+      "status": "native",
+      "value": "Native Int8",
+      "detail": "shaderInt8 and storageBuffer8BitAccess = true"
+    },
+    "etc2_astc": {
+      "status": "hw_ready",
+      "value": "ETC2, ASTC LDR",
+      "detail": "Hardware ETC2 and ASTC LDR texture compression on Gen12.2"
+    },
+    "pvrtc_formats": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "Apple/PowerVR proprietary format"
+    },
+    "int64_math": {
+      "status": "native",
+      "value": "Native Int64",
+      "detail": "shaderInt64 = true"
+    },
+    "indirect_dispatch": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Backed by vkCmdDispatchIndirect"
+    },
+    "binary_archives": {
+      "status": "software",
+      "value": "Sandboxed AIR to SPIR-V",
+      "detail": "Pure-Rust air2 verified on Mesa ANV with 0 Khronos validation errors"
+    },
+    "tessellation": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "tessellationShader = true"
+    },
+    "quad_permute": {
+      "status": "native",
+      "value": "Subgroup 8/16/32, QUAD",
+      "detail": "kido-vk-worker pins SIMD32 via subgroupSizeControl (36/36 SG stress max_err = 0.000000)"
+    },
+    "nonuniform_tg": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "dispatchThreads bounds-clamped in shader/worker"
+    },
+    "apple_tbdr": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "Apple-proprietary TBDR tile memory; uses VK_KHR_dynamic_rendering_local_read (10/10 verified)"
+    },
+
+    "argument_buffers_t2": {
+      "status": "native",
+      "value": "BDA and Descriptor Buffer",
+      "detail": "bufferDeviceAddress, VK_EXT_descriptor_buffer, and push descriptors (32 max) verified"
+    },
+    "simd_permute_ballot": {
+      "status": "native",
+      "value": "SHUFFLE and BALLOT",
+      "detail": "All 10 subgroup ops verified at SIMD32 (0 validation errors)"
+    },
+    "bfloat16": {
+      "status": "emulatable",
+      "value": "Software lowering",
+      "detail": "shaderBFloat16 = false on Gen12.2; lowered via FP32"
+    },
+    "sparse_textures": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "sparseBinding supported in ANV"
+    },
+    "ray_tracing": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "No hardware ray-query units on Gen12.2 Iris Xe (fail-closed verified)"
+    },
+
+    "simd_reduction": {
+      "status": "native",
+      "value": "ARITHMETIC and VOTE",
+      "detail": "Hardware subgroup arithmetic reductions and clustered ops verified"
+    },
+    "simdgroup_matrix": {
+      "status": "native",
+      "value": "SIMD32 shuffle lowering",
+      "detail": "No VK_KHR_cooperative_matrix on Gen12.2; pinned SIMD32 matmul verified max_err = 0.000000"
+    },
+    "float_atomics": {
+      "status": "hw_ready",
+      "value": "Native float atomics",
+      "detail": "VK_EXT_shader_atomic_float and atomic_float2 supported"
+    },
+    "acq_rel_atomics": {
+      "status": "native",
+      "value": "Vulkan Memory Model",
+      "detail": "vulkanMemoryModel and deviceScope = true"
+    },
+    "mesh_shading": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "No hardware mesh shader pipeline on Gen12.2 Iris Xe"
+    },
+    "m4_argument_tables": {
+      "status": "hw_ready",
+      "value": "Bindless descriptor table",
+      "detail": "Mappable via descriptor indexing, descriptor_buffer, and BDA"
+    },
+    "m4_command_allocators": {
+      "status": "emulatable",
+      "value": "Host allocator mapping",
+      "detail": "Implementable in kido-vk-worker over VkCommandPool"
+    },
+    "m4_command_barriers": {
+      "status": "native",
+      "value": "Vulkan sync2 barriers",
+      "detail": "Verified with VK_KHRONOS_VALIDATION_VALIDATE_SYNC=true (0 SyncVal hazards)"
+    },
+    "m4_tensors_ml": {
+      "status": "emulatable",
+      "value": "Compute shader lowering",
+      "detail": "Lowered to FP16/FP32 compute shaders over Vulkan"
+    },
+    "m4_counter_heaps": {
+      "status": "native",
+      "value": "VkQueryPool timestamps",
+      "detail": "64-bit hardware timestamp queries verified"
+    },
+
+    "simd_rotate": {
+      "status": "native",
+      "value": "ROTATE supported",
+      "detail": "VK_KHR_shader_subgroup_rotate and CLUSTERED verified"
+    },
+    "m4_placement_sparse": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "Hardware sparse memory binding supported"
+    },
+    "bc_compression": {
+      "status": "native",
+      "value": "BC1-BC7 in HW",
+      "detail": "textureCompressionBC = true; HW vs SW BC6H/BC7 bit-exact (0.000000 diff)"
+    },
+    "atomics_64bit": {
+      "status": "hw_ready",
+      "value": "Full Int64 atomics",
+      "detail": "Buffer and shared 64-bit integer atomics"
+    },
+    "sampler_minmax": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "samplerFilterMinmax = true"
+    },
+    "depth_bounds": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "depthBounds = false on Gen12.2"
+    },
+    "fp32_denormals": {
+      "status": "hw_ready",
+      "value": "Preserved in HW",
+      "detail": "Hardware FP32 denormal preservation in ANV"
+    },
+
+    "zero_copy_tier": {
+      "status": "native",
+      "value": "udmabuf (Tier 1)",
+      "detail": "Zero-copy udmabuf + 2 MiB THP (36.3 GB/s R+W, 0 FD leaks; external_memory_host also present)"
+    },
+    "dma_coherency": {
+      "status": "native",
+      "value": "Hardware DMA coherent",
+      "detail": "dma_coherent=1 verified live on 68.8 GiB unified cached UMA heap"
+    },
+    "async_pipeline": {
+      "status": "native",
+      "value": "Multi-slot async ring",
+      "detail": "2,264 dispatches / 2,199 cached skips / 1,287x to 1,566x warm VkPipelineCache (29.4 ms -> 0.021 ms)"
+    },
+    "hw_timestamps": {
+      "status": "native",
+      "value": "64-bit HW timestamps",
+      "detail": "Hardware GPU timestamps via VkQueryPool"
+    },
+    "measured_utilization": {
+      "status": "native",
+      "value": "36.3 GB/s udmabuf, 0.021 ms warm",
+      "detail": "28/28 Metal 4.0/4.1 + 36/36 SG stress + 10/10 compositor parity verified with 0 VVL errors"
+    }
+  }
+}

@@ -395,7 +395,7 @@ var extraLeft=0;
 var extraRight=0;
 var isFullExpanded=false;
 var EDGE_MARGIN=24;
-var MAX_EXPAND_W=2080;
+var MAX_EXPAND_W=2480;
 
 function syncExpandUI(){
   var widened=(extraLeft>1 || extraRight>1);
@@ -1434,7 +1434,7 @@ def render_cpu_page(
 <h2>Requirements</h2>
 <p>kido boots KidoDarwin and macOS (<code class="inline-code">vma2</code>) guests on ARM64 Linux through its Rust KVM VMM (<code class="inline-code">kido-vmm</code>). Hosts must expose <code class="inline-code">/dev/kvm</code> at EL2 with GICv2 or GICv3 interrupt controller support and hardware 16 KiB guest page granule support (<code class="inline-code">TGran16</code>).</p>
 <p>On hybrid big.LITTLE SoCs, <code class="inline-code">kido-vmm</code> pins guest vCPUs to a homogeneous performance cluster so XNU observes uniform MIDR and cache geometry. On heterogeneous 8P+4E boards where CPU 0 is a P-core (such as CIX P1), <code class="inline-code">--cpus 7 --pin-cpus auto</code> reserves CPU 0 and the 4 E-cores for Linux host IRQs, VMM I/O, and <code class="inline-code">kido-vk-worker</code>.</p>
-<p>ARMv8.5+ and ARMv9 hosts with hardware Pointer Authentication (CIX P1, Apple M6 bare-metal Linux, NVIDIA GB10) boot both KidoDarwin and full macOS (<code class="inline-code">vma2</code>) guests directly. ARMv8.2 non-PAuth boards (RK3588, Raspberry Pi 5) run KidoDarwin directly and use the open-source <code class="inline-code">vma2-xlate</code> EL1 shim (<code class="inline-code">--vma2-el1-shim</code>) for full <code class="inline-code">vma2</code> macOS 27 VMs. See the <a href="https://github.com/kido-sh/kido/blob/main/docs/vma2-linux-arm64.md">ARM64 Linux macOS (vma2) guide</a> for build and launch details.</p>
+<p>ARMv8.5+ and ARMv9 hosts with hardware Pointer Authentication (CIX P1, Apple M6 bare-metal Linux, NVIDIA GB10) boot both KidoDarwin and full macOS (<code class="inline-code">vma2</code>) guests directly. ARMv8.2 non-PAuth boards (QCS6490, RK3588, Raspberry Pi 5) run KidoDarwin directly and use the open-source <code class="inline-code">vma2-xlate</code> EL1 shim (<code class="inline-code">--vma2-el1-shim</code>) for full <code class="inline-code">vma2</code> macOS 27 VMs. See the <a href="https://github.com/kido-sh/kido/blob/main/docs/vma2-linux-arm64.md">ARM64 Linux macOS (vma2) guide</a> for build and launch details.</p>
 </div>
 
 <div class="matrix-shell">
