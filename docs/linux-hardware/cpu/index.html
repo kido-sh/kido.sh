@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CPU: Supported Linux Hardware | kido</title>
-<meta name="description" content="Verified ARM64 Linux CPU and KVM platforms for kido Darwin micro-VMs.">
+<meta name="description" content="Verified ARM64 Linux CPU and KVM platforms for KidoDarwin micro-VMs and macOS (vma2) VMs.">
 <link rel="canonical" href="https://kido.sh/docs/linux-hardware/cpu/">
 <meta property="og:site_name" content="kido">
 <meta property="og:title" content="CPU: Supported Linux Hardware | kido">
-<meta property="og:description" content="Verified ARM64 Linux CPU and KVM platforms for kido Darwin micro-VMs.">
+<meta property="og:description" content="Verified ARM64 Linux CPU and KVM platforms for KidoDarwin micro-VMs and macOS (vma2) VMs.">
 <meta property="og:url" content="https://kido.sh/docs/linux-hardware/cpu/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kido.sh/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CPU: Supported Linux Hardware | kido">
-<meta name="twitter:description" content="Verified ARM64 Linux CPU and KVM platforms for kido Darwin micro-VMs.">
+<meta name="twitter:description" content="Verified ARM64 Linux CPU and KVM platforms for KidoDarwin micro-VMs and macOS (vma2) VMs.">
 <meta name="twitter:image" content="https://kido.sh/og-image.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f8f6f2" media="(prefers-color-scheme: light)">
@@ -126,7 +126,7 @@ nav a[aria-current=page]{font-weight:550}
 
 h1{font-size:clamp(24px,2.8vw,32px);line-height:1.18;letter-spacing:-.03em;font-weight:600;margin:0 0 12px}
 h2{font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:550;margin:0 0 10px;color:var(--fg)}
-.doc-lede{margin:0 0 24px;color:var(--m);font-size:15px;line-height:1.65;max-width:none;text-wrap:pretty;font-weight:400}
+.doc-lede{margin:0 0 24px;color:var(--m);font-size:15px;line-height:1.65;max-width:860px;text-wrap:pretty;font-weight:400}
 .inline-code{background:var(--cs);border:1px solid var(--l);border-radius:4px;padding:1px 5px;font-size:12.5px;color:var(--fg);white-space:nowrap}
 
 /* Restrained inline legend strip */
@@ -160,21 +160,41 @@ h2{font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:550;margin:
 .chip-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex-shrink:0}
 .chip-btn.is-board-off .chip-dot{background:var(--m2)}
 
-.tool-action{appearance:none;display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;background:transparent;border:1px solid var(--l);color:var(--m);font-family:inherit;font-size:12px;font-weight:450;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
+.tool-action{appearance:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;background:transparent;border:1px solid var(--l);color:var(--m);font-family:inherit;font-size:12px;font-weight:450;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
 .tool-action:hover{color:var(--fg);border-color:var(--ls);background:var(--cs)}
 .tool-action.is-active{color:var(--fg);border-color:var(--fg);background:var(--cs);font-weight:550}
+.tool-action svg{flex-shrink:0}
 
 .target-note{font-size:12px;color:var(--m2);margin:0}
 
-/* Hairline matrix table */
-.matrix-shell{border:1px solid var(--l);border-radius:10px;background:var(--c);overflow:hidden;margin-bottom:32px}
-.matrix-scroll{overflow:auto;max-height:min(78vh,860px);-webkit-overflow-scrolling:touch}
-table.matrix{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:720px}
-table.matrix col.col-feature{width:290px}
-table.matrix col.col-board{width:285px}
-table.matrix thead th{position:sticky;top:0;z-index:5;background:var(--cs);border-bottom:1px solid var(--ls);padding:13px 16px;text-align:left;vertical-align:middle}
-table.matrix th.col-sticky,table.matrix td.col-sticky{position:sticky;left:0;z-index:4;background:var(--c);border-right:1px solid var(--l)}
-table.matrix thead th.col-sticky{z-index:7;background:var(--cs);border-right:1px solid var(--ls)}
+/* Hairline matrix table + optional desktop expand/drag resize */
+.matrix-stage{position:relative;margin-bottom:32px}
+.matrix-shell{position:relative;border:1px solid var(--l);border-radius:10px;background:var(--c);overflow:visible;margin-bottom:32px;transition:width .22s cubic-bezier(.2,.8,.2,1),margin-left .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.matrix-stage .matrix-shell{margin-bottom:0}
+.matrix-shell.is-widened{z-index:12;box-shadow:0 10px 30px -18px rgba(28,25,23,.24)}
+:root[data-theme=dark] .matrix-shell.is-widened{box-shadow:0 14px 36px -14px rgba(0,0,0,.72)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .matrix-shell.is-widened{box-shadow:0 14px 36px -14px rgba(0,0,0,.72)}}
+.matrix-shell.is-resizing{transition:none;user-select:none}
+.matrix-scroll{overflow:auto;overscroll-behavior:none;overscroll-behavior-x:none;overscroll-behavior-y:none;background:var(--c);max-height:min(82vh,960px);border-radius:9px;-webkit-overflow-scrolling:touch}
+.matrix-resize-handle{position:absolute;top:14px;bottom:14px;width:16px;z-index:15;cursor:ew-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
+.matrix-resize-handle-left{left:-8px}
+.matrix-resize-handle-right{right:-8px}
+.matrix-resize-handle::after{content:"";width:4px;height:44px;border-radius:99px;background:var(--ls);opacity:.42;transition:opacity .15s,background-color .15s,transform .15s}
+.matrix-shell:hover .matrix-resize-handle::after{opacity:.68}
+.matrix-resize-handle:hover::after,.matrix-shell.is-resizing .matrix-resize-handle::after{opacity:1;background:var(--fg);transform:scaleY(1.18)}
+body.is-matrix-resizing{cursor:ew-resize !important;user-select:none !important}
+table.matrix{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+table.matrix col.col-feature{width:236px}
+table.matrix col.col-board{width:244px}
+table.matrix thead th{position:sticky;top:0;z-index:5;background:var(--cs);border-bottom:1px solid var(--ls);box-shadow:0 -2px 0 0 var(--cs),0 1px 0 var(--ls);padding:13px 15px;text-align:left;vertical-align:middle}
+table.matrix th.col-sticky,table.matrix td.col-sticky{position:sticky;left:0;z-index:4;background:var(--c);border-right:1px solid var(--l);box-shadow:-2px 0 0 0 var(--c),6px 0 12px -8px rgba(28,25,23,.14)}
+table.matrix thead th.col-sticky{z-index:7;background:var(--cs);border-right:1px solid var(--ls);box-shadow:-2px -2px 0 0 var(--cs),6px 0 12px -8px rgba(28,25,23,.18),0 1px 0 var(--ls)}
+:root[data-theme=dark] table.matrix th.col-sticky,:root[data-theme=dark] table.matrix td.col-sticky{box-shadow:-2px 0 0 0 var(--c),8px 0 16px -8px rgba(0,0,0,.6)}
+:root[data-theme=dark] table.matrix thead th.col-sticky{box-shadow:-2px -2px 0 0 var(--cs),8px 0 16px -8px rgba(0,0,0,.65),0 1px 0 var(--ls)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) table.matrix th.col-sticky,:root:not([data-theme=light]) table.matrix td.col-sticky{box-shadow:-2px 0 0 0 var(--c),8px 0 16px -8px rgba(0,0,0,.6)}
+  :root:not([data-theme=light]) table.matrix thead th.col-sticky{box-shadow:-2px -2px 0 0 var(--cs),8px 0 16px -8px rgba(0,0,0,.65),0 1px 0 var(--ls)}
+}
 
 /* Minimal draggable board column header */
 th.board-col{cursor:grab;user-select:none;transition:background-color .15s,box-shadow .15s,opacity .15s}
@@ -201,6 +221,7 @@ th.board-col:hover .bh-moves,th.board-col:focus-within .bh-moves{opacity:1}
 
 /* Section banner rows */
 tr.sec-row td{background:var(--cs);border-top:1px solid var(--l);border-bottom:1px solid var(--l);padding:8px 16px;font-size:11.5px;font-weight:550;color:var(--m);text-transform:uppercase;letter-spacing:.06em}
+tr.sec-row td .sec-label{position:sticky;left:16px;display:inline-block}
 tr.sec-row:first-child td{border-top:0}
 tr.sec-row.is-hidden,tr.feat-row.is-hidden{display:none}
 
@@ -257,6 +278,7 @@ table.simple th{background:var(--cs);font-size:11.5px;font-weight:550;color:var(
 table.simple tr:last-child td{border-bottom:0}
 .tbl-title{font-weight:500;color:var(--fg)}
 .tbl-sub{display:block;font-size:12px;color:var(--m2);margin-top:1px}
+.tbl-note{display:block;font-size:12px;color:var(--m);margin-top:3px;line-height:1.45}
 
 /* Footer & Legal Trademark Block */
 footer{padding:24px 0 48px;border-top:1px solid var(--l);color:var(--m);font-size:13px;line-height:1.65}
@@ -264,6 +286,9 @@ footer p{margin:5px 0}
 .trademarks{margin-top:14px;padding-top:14px;border-top:1px solid var(--l);font-size:11.5px;line-height:1.6;color:var(--m2)}
 .trademarks p{margin:4px 0}
 
+@media(max-width:1023px){
+  #toggle-expand,.matrix-resize-handle{display:none !important}
+}
 @media(max-width:960px){
   .docs-layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 0 56px}
   .docs-sidebar{position:static;padding-bottom:16px;border-bottom:1px solid var(--l)}
@@ -327,12 +352,13 @@ footer p{margin:5px 0}
 <span>CPU</span>
 </nav>
 <h1>CPU</h1>
-<p class="doc-lede">CPU-only KidoDarwin micro-VMs on ARM64 Linux require hardware virtualization (<code class="inline-code">/dev/kvm</code>) and do not require a supported GPU. For Metal acceleration, see <a href="/docs/linux-hardware/gpu/">GPU</a>.</p>
+<p class="doc-lede">KidoDarwin micro-VMs and headless macOS (<code class="inline-code">vma2</code>) VMs on ARM64 Linux require hardware virtualization (<code class="inline-code">/dev/kvm</code>) and do not require a supported GPU. For Metal acceleration and Seamless Mode display support, see <a href="/docs/linux-hardware/gpu/">GPU</a>.</p>
 
 <div class="prose-block">
 <h2>Requirements</h2>
-<p>kido boots Darwin guests on ARM64 Linux through its Rust KVM VMM (<code class="inline-code">kido-vmm</code>). Hosts must expose <code class="inline-code">/dev/kvm</code> at EL2 with GICv2 or GICv3 interrupt controller support.</p>
-<p>On hybrid big.LITTLE SoCs such as RK3588, <code class="inline-code">kido-vmm</code> automatically pins guest vCPUs to a homogeneous performance cluster so XNU observes uniform MIDR and cache geometry across cores.</p>
+<p>kido boots KidoDarwin and macOS (<code class="inline-code">vma2</code>) guests on ARM64 Linux through its Rust KVM VMM (<code class="inline-code">kido-vmm</code>). Hosts must expose <code class="inline-code">/dev/kvm</code> at EL2 with GICv2 or GICv3 interrupt controller support and hardware 16 KiB guest page granule support (<code class="inline-code">TGran16</code>).</p>
+<p>On hybrid big.LITTLE SoCs, <code class="inline-code">kido-vmm</code> pins guest vCPUs to a homogeneous performance cluster so XNU observes uniform MIDR and cache geometry. On heterogeneous 8P+4E boards where CPU 0 is a P-core (such as CIX P1), <code class="inline-code">--cpus 7 --pin-cpus auto</code> reserves CPU 0 and the 4 E-cores for Linux host IRQs, VMM I/O, and <code class="inline-code">kido-vk-worker</code>.</p>
+<p>ARMv8.5+ and ARMv9 hosts with hardware Pointer Authentication (CIX P1, Apple M6 bare-metal Linux, NVIDIA GB10) boot both KidoDarwin and full macOS (<code class="inline-code">vma2</code>) guests directly. ARMv8.2 non-PAuth boards (RK3588, Raspberry Pi 5) run KidoDarwin directly and use the open-source <code class="inline-code">vma2-xlate</code> EL1 shim (<code class="inline-code">--vma2-el1-shim</code>) for full <code class="inline-code">vma2</code> macOS 27 VMs. See the <a href="https://github.com/kido-sh/kido/blob/main/docs/vma2-linux-arm64.md">ARM64 Linux macOS (vma2) guide</a> for build and launch details.</p>
 </div>
 
 <div class="matrix-shell">
@@ -342,13 +368,13 @@ footer p{margin:5px 0}
 <tr>
 <th>Board / SoC</th>
 <th>CPU Topology</th>
-<th>Architecture</th>
-<th>Kernel</th>
+<th>Architecture &amp; Timer</th>
+<th>Kernel / Runtime</th>
 <th>Status</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><span class="tbl-title">RK3588</span><span class="tbl-sub">Rockchip</span></td><td><code>4x Cortex-A76 + 4x Cortex-A55</code></td><td><code>ARMv8.2-A (GICv3)</code></td><td>Linux 6.18 / 6.19+ (panthor + KVM)</td><td><span class="st st-native"><span class="st-dot" aria-hidden="true"></span>Verified</span></td></tr><tr><td><span class="tbl-title">Raspberry Pi 5</span><span class="tbl-sub">Raspberry Pi / Broadcom</span></td><td><code>4x Cortex-A76</code></td><td><code>ARMv8.2-A (GICv2)</code></td><td>Linux 6.12+ (v3d + KVM)</td><td><span class="st st-native"><span class="st-dot" aria-hidden="true"></span>Verified</span></td></tr><tr><td><span class="tbl-title">GB10</span><span class="tbl-sub">NVIDIA</span></td><td><code>10x Cortex-X925 + 10x Cortex-A725</code></td><td><code>ARMv9.2-A (GICv3)</code></td><td>Linux 7.0.0-1024-nvidia (nvidia + KVM)</td><td><span class="st st-native"><span class="st-dot" aria-hidden="true"></span>Verified</span></td></tr>
+<tr><td><span class="tbl-title">Orange Pi 6 Plus / Radxa Orion O6</span><span class="tbl-sub">CIX P1 CD8180</span></td><td><code>8P+4E (4x Cortex-A720 + 4x Cortex-A720 + 4x Cortex-A520)</code><span class="tbl-note">Use --cpus 7 --pin-cpus auto (reserves CPU 0 and E-cores for host and GPU worker)</span></td><td><code>ARMv9.2-A (GICv3, HW PAuth)</code><span class="tbl-note">1 GHz CNTFRQ auto-scaled to 24 MHz</span></td><td>Linux 6.6+ (mali_kbase + KVM)<span class="tbl-note">KidoDarwin and full macOS (vma2) with Seamless Mode</span></td><td><span class="st st-native"><span class="st-dot" aria-hidden="true"></span>Verified</span></td></tr><tr><td><span class="tbl-title">RK3588</span><span class="tbl-sub">Rockchip</span></td><td><code>4x Cortex-A76 + 4x Cortex-A55</code><span class="tbl-note">Auto-pins guest vCPUs to homogeneous Cortex-A76 cluster</span></td><td><code>ARMv8.2-A (GICv3)</code><span class="tbl-note">No HW PAuth</span></td><td>Linux 6.18 / 6.19+ (panthor + KVM)<span class="tbl-note">KidoDarwin native; macOS (vma2) via vma2-xlate EL1 shim</span></td><td><span class="st st-native"><span class="st-dot" aria-hidden="true"></span>Verified</span></td></tr><tr><td><span class="tbl-title">Raspberry Pi 5 / CM5</span><span class="tbl-sub">Raspberry Pi / Broadcom BCM2712</span></td><td><code>4x Cortex-A76</code><span class="tbl-note">Recommended: --cpus 3 (desktop) or --cpus 4 (headless)</span></td><td><code>ARMv8.2-A (GICv2)</code><span class="tbl-note">54 MHz CNTFRQ auto-scaled to 24 MHz; no HW PAuth</span></td><td>Linux 6.12+ (v3d + KVM)<span class="tbl-note">KidoDarwin native; macOS (vma2) via vma2-xlate EL1 shim</span></td><td><span class="st st-native"><span class="st-dot" aria-hidden="true"></span>Verified</span></td></tr><tr><td><span class="tbl-title">NVIDIA GB10</span><span class="tbl-sub">NVIDIA (DGX Spark class)</span></td><td><code>10x Cortex-X925 + 10x Cortex-A725</code><span class="tbl-note">20-core Grace Blackwell SoC</span></td><td><code>ARMv9.2-A (GICv3)</code><span class="tbl-note">HW PAuth, 40-bit IPA, PMUv3, 16 KiB granule (TGran16)</span></td><td>Linux 7.0.0-1024-nvidia (nvidia + KVM)<span class="tbl-note">KidoDarwin verified (community probe)</span></td><td><span class="st st-native"><span class="st-dot" aria-hidden="true"></span>Verified</span></td></tr><tr><td><span class="tbl-title">Apple M6 (Bare-Metal Linux)</span><span class="tbl-sub">Mac mini M6, bare-metal Linux KVM</span></td><td><code>Apple M6 (12-core, bare-metal Linux KVM)</code><span class="tbl-note">Bare-metal Linux KVM directly on Apple M6 (no macOS host)</span></td><td><code>ARMv9 (HW PAuth, 16 KiB pages)</code><span class="tbl-note">Native 16 KiB host pages and native 24 MHz CNTFRQ (no timebase scaling)</span></td><td>Bare-metal Linux KVM (16 KiB pages)<span class="tbl-note">KidoDarwin and full macOS 27 (vma2) with Honeykrisp Vulkan</span></td><td><span class="st st-native"><span class="st-dot" aria-hidden="true"></span>Verified</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -358,8 +384,8 @@ footer p{margin:5px 0}
 <footer>
 <p>kido is open source under the Apache License 2.0.</p>
 <div class="trademarks">
-<p>Trademark notices: Apple, Darwin, macOS, and Metal are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Arm is a registered trademark of Arm Limited (or its subsidiaries or affiliates) in the US and/or elsewhere. Vulkan is a registered trademark of the Khronos Group Inc. Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. Mali is a registered trademark of Arm Limited (or its subsidiaries or affiliates) in the US and/or elsewhere. Rockchip is a trademark of Rockchip Electronics Co., Ltd. Raspberry Pi is a trademark of Raspberry Pi Ltd. Broadcom and VideoCore are trademarks of Broadcom Inc. NVIDIA is a trademark and/or registered trademark of NVIDIA Corporation in the U.S. and other countries. All other trademarks, product names, and trade names are the property of their respective owners.</p>
-<p>Hardware, silicon, and driver names appear strictly for technical identification and interoperability documentation. kido is an independent open-source project and is not affiliated with, endorsed by, or sponsored by any of the above entities.</p>
+<p>Trademark notices: Apple, Darwin, macOS, and Metal are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Arm is a registered trademark of Arm Limited (or its subsidiaries or affiliates) in the US and/or elsewhere. Vulkan is a registered trademark of the Khronos Group Inc. Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. CIX is a trademark of CIX Technology Co., Ltd. Orange Pi is a trademark of Shenzhen Xunlong Software Co., Ltd. Radxa is a trademark of Radxa Computer (Shenzhen) Co., Ltd. Mali is a registered trademark of Arm Limited (or its subsidiaries or affiliates) in the US and/or elsewhere. Rockchip is a trademark of Rockchip Electronics Co., Ltd. Raspberry Pi is a trademark of Raspberry Pi Ltd. Broadcom and VideoCore are trademarks of Broadcom Inc. NVIDIA is a trademark and/or registered trademark of NVIDIA Corporation in the U.S. and other countries. AMD, Ryzen, and Radeon are trademarks of Advanced Micro Devices, Inc. All other trademarks, product names, and trade names are the property of their respective owners.</p>
+<p>Hardware, silicon, and driver names are used for technical identification and interoperability documentation. kido is an independent open-source project.</p>
 </div>
 </footer>
 </div>

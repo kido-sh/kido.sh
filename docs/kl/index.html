@@ -126,7 +126,7 @@ nav a[aria-current=page]{font-weight:550}
 
 h1{font-size:clamp(24px,2.8vw,32px);line-height:1.18;letter-spacing:-.03em;font-weight:600;margin:0 0 12px}
 h2{font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:550;margin:0 0 10px;color:var(--fg)}
-.doc-lede{margin:0 0 24px;color:var(--m);font-size:15px;line-height:1.65;max-width:none;text-wrap:pretty;font-weight:400}
+.doc-lede{margin:0 0 24px;color:var(--m);font-size:15px;line-height:1.65;max-width:860px;text-wrap:pretty;font-weight:400}
 .inline-code{background:var(--cs);border:1px solid var(--l);border-radius:4px;padding:1px 5px;font-size:12.5px;color:var(--fg);white-space:nowrap}
 
 /* Restrained inline legend strip */
@@ -160,21 +160,41 @@ h2{font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:550;margin:
 .chip-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex-shrink:0}
 .chip-btn.is-board-off .chip-dot{background:var(--m2)}
 
-.tool-action{appearance:none;display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;background:transparent;border:1px solid var(--l);color:var(--m);font-family:inherit;font-size:12px;font-weight:450;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
+.tool-action{appearance:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;background:transparent;border:1px solid var(--l);color:var(--m);font-family:inherit;font-size:12px;font-weight:450;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
 .tool-action:hover{color:var(--fg);border-color:var(--ls);background:var(--cs)}
 .tool-action.is-active{color:var(--fg);border-color:var(--fg);background:var(--cs);font-weight:550}
+.tool-action svg{flex-shrink:0}
 
 .target-note{font-size:12px;color:var(--m2);margin:0}
 
-/* Hairline matrix table */
-.matrix-shell{border:1px solid var(--l);border-radius:10px;background:var(--c);overflow:hidden;margin-bottom:32px}
-.matrix-scroll{overflow:auto;max-height:min(78vh,860px);-webkit-overflow-scrolling:touch}
-table.matrix{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:720px}
-table.matrix col.col-feature{width:290px}
-table.matrix col.col-board{width:285px}
-table.matrix thead th{position:sticky;top:0;z-index:5;background:var(--cs);border-bottom:1px solid var(--ls);padding:13px 16px;text-align:left;vertical-align:middle}
-table.matrix th.col-sticky,table.matrix td.col-sticky{position:sticky;left:0;z-index:4;background:var(--c);border-right:1px solid var(--l)}
-table.matrix thead th.col-sticky{z-index:7;background:var(--cs);border-right:1px solid var(--ls)}
+/* Hairline matrix table + optional desktop expand/drag resize */
+.matrix-stage{position:relative;margin-bottom:32px}
+.matrix-shell{position:relative;border:1px solid var(--l);border-radius:10px;background:var(--c);overflow:visible;margin-bottom:32px;transition:width .22s cubic-bezier(.2,.8,.2,1),margin-left .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.matrix-stage .matrix-shell{margin-bottom:0}
+.matrix-shell.is-widened{z-index:12;box-shadow:0 10px 30px -18px rgba(28,25,23,.24)}
+:root[data-theme=dark] .matrix-shell.is-widened{box-shadow:0 14px 36px -14px rgba(0,0,0,.72)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .matrix-shell.is-widened{box-shadow:0 14px 36px -14px rgba(0,0,0,.72)}}
+.matrix-shell.is-resizing{transition:none;user-select:none}
+.matrix-scroll{overflow:auto;overscroll-behavior:none;overscroll-behavior-x:none;overscroll-behavior-y:none;background:var(--c);max-height:min(82vh,960px);border-radius:9px;-webkit-overflow-scrolling:touch}
+.matrix-resize-handle{position:absolute;top:14px;bottom:14px;width:16px;z-index:15;cursor:ew-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
+.matrix-resize-handle-left{left:-8px}
+.matrix-resize-handle-right{right:-8px}
+.matrix-resize-handle::after{content:"";width:4px;height:44px;border-radius:99px;background:var(--ls);opacity:.42;transition:opacity .15s,background-color .15s,transform .15s}
+.matrix-shell:hover .matrix-resize-handle::after{opacity:.68}
+.matrix-resize-handle:hover::after,.matrix-shell.is-resizing .matrix-resize-handle::after{opacity:1;background:var(--fg);transform:scaleY(1.18)}
+body.is-matrix-resizing{cursor:ew-resize !important;user-select:none !important}
+table.matrix{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+table.matrix col.col-feature{width:236px}
+table.matrix col.col-board{width:244px}
+table.matrix thead th{position:sticky;top:0;z-index:5;background:var(--cs);border-bottom:1px solid var(--ls);box-shadow:0 -2px 0 0 var(--cs),0 1px 0 var(--ls);padding:13px 15px;text-align:left;vertical-align:middle}
+table.matrix th.col-sticky,table.matrix td.col-sticky{position:sticky;left:0;z-index:4;background:var(--c);border-right:1px solid var(--l);box-shadow:-2px 0 0 0 var(--c),6px 0 12px -8px rgba(28,25,23,.14)}
+table.matrix thead th.col-sticky{z-index:7;background:var(--cs);border-right:1px solid var(--ls);box-shadow:-2px -2px 0 0 var(--cs),6px 0 12px -8px rgba(28,25,23,.18),0 1px 0 var(--ls)}
+:root[data-theme=dark] table.matrix th.col-sticky,:root[data-theme=dark] table.matrix td.col-sticky{box-shadow:-2px 0 0 0 var(--c),8px 0 16px -8px rgba(0,0,0,.6)}
+:root[data-theme=dark] table.matrix thead th.col-sticky{box-shadow:-2px -2px 0 0 var(--cs),8px 0 16px -8px rgba(0,0,0,.65),0 1px 0 var(--ls)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) table.matrix th.col-sticky,:root:not([data-theme=light]) table.matrix td.col-sticky{box-shadow:-2px 0 0 0 var(--c),8px 0 16px -8px rgba(0,0,0,.6)}
+  :root:not([data-theme=light]) table.matrix thead th.col-sticky{box-shadow:-2px -2px 0 0 var(--cs),8px 0 16px -8px rgba(0,0,0,.65),0 1px 0 var(--ls)}
+}
 
 /* Minimal draggable board column header */
 th.board-col{cursor:grab;user-select:none;transition:background-color .15s,box-shadow .15s,opacity .15s}
@@ -201,6 +221,7 @@ th.board-col:hover .bh-moves,th.board-col:focus-within .bh-moves{opacity:1}
 
 /* Section banner rows */
 tr.sec-row td{background:var(--cs);border-top:1px solid var(--l);border-bottom:1px solid var(--l);padding:8px 16px;font-size:11.5px;font-weight:550;color:var(--m);text-transform:uppercase;letter-spacing:.06em}
+tr.sec-row td .sec-label{position:sticky;left:16px;display:inline-block}
 tr.sec-row:first-child td{border-top:0}
 tr.sec-row.is-hidden,tr.feat-row.is-hidden{display:none}
 
@@ -257,6 +278,7 @@ table.simple th{background:var(--cs);font-size:11.5px;font-weight:550;color:var(
 table.simple tr:last-child td{border-bottom:0}
 .tbl-title{font-weight:500;color:var(--fg)}
 .tbl-sub{display:block;font-size:12px;color:var(--m2);margin-top:1px}
+.tbl-note{display:block;font-size:12px;color:var(--m);margin-top:3px;line-height:1.45}
 
 /* Footer & Legal Trademark Block */
 footer{padding:24px 0 48px;border-top:1px solid var(--l);color:var(--m);font-size:13px;line-height:1.65}
@@ -264,6 +286,9 @@ footer p{margin:5px 0}
 .trademarks{margin-top:14px;padding-top:14px;border-top:1px solid var(--l);font-size:11.5px;line-height:1.6;color:var(--m2)}
 .trademarks p{margin:4px 0}
 
+@media(max-width:1023px){
+  #toggle-expand,.matrix-resize-handle{display:none !important}
+}
 @media(max-width:960px){
   .docs-layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 0 56px}
   .docs-sidebar{position:static;padding-bottom:16px;border-bottom:1px solid var(--l)}
@@ -406,8 +431,8 @@ Python 3.13.14
 <footer>
 <p>kido is open source under the Apache License 2.0.</p>
 <div class="trademarks">
-<p>Trademark notices: Apple, Darwin, macOS, and Metal are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Arm is a registered trademark of Arm Limited (or its subsidiaries or affiliates) in the US and/or elsewhere. Vulkan is a registered trademark of the Khronos Group Inc. Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. Mali is a registered trademark of Arm Limited (or its subsidiaries or affiliates) in the US and/or elsewhere. Rockchip is a trademark of Rockchip Electronics Co., Ltd. Raspberry Pi is a trademark of Raspberry Pi Ltd. Broadcom and VideoCore are trademarks of Broadcom Inc. NVIDIA is a trademark and/or registered trademark of NVIDIA Corporation in the U.S. and other countries. All other trademarks, product names, and trade names are the property of their respective owners.</p>
-<p>Hardware, silicon, and driver names appear strictly for technical identification and interoperability documentation. kido is an independent open-source project and is not affiliated with, endorsed by, or sponsored by any of the above entities.</p>
+<p>Trademark notices: Apple, Darwin, macOS, and Metal are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Arm is a registered trademark of Arm Limited (or its subsidiaries or affiliates) in the US and/or elsewhere. Vulkan is a registered trademark of the Khronos Group Inc. Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. CIX is a trademark of CIX Technology Co., Ltd. Orange Pi is a trademark of Shenzhen Xunlong Software Co., Ltd. Radxa is a trademark of Radxa Computer (Shenzhen) Co., Ltd. Mali is a registered trademark of Arm Limited (or its subsidiaries or affiliates) in the US and/or elsewhere. Rockchip is a trademark of Rockchip Electronics Co., Ltd. Raspberry Pi is a trademark of Raspberry Pi Ltd. Broadcom and VideoCore are trademarks of Broadcom Inc. NVIDIA is a trademark and/or registered trademark of NVIDIA Corporation in the U.S. and other countries. AMD, Ryzen, and Radeon are trademarks of Advanced Micro Devices, Inc. All other trademarks, product names, and trade names are the property of their respective owners.</p>
+<p>Hardware, silicon, and driver names are used for technical identification and interoperability documentation. kido is an independent open-source project.</p>
 </div>
 </footer>
 </div>

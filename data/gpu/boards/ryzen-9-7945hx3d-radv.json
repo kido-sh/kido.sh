@@ -1,0 +1,290 @@
+{
+  "id": "ryzen-9-7945hx3d-radv",
+  "order": 50,
+  "include_in_cpu_table": false,
+  "name": "Ryzen 9 7945HX3D",
+  "subtitle": "Radeon 610M (RDNA 2 RADV)",
+  "vendor": "AMD",
+  "gpu": "AMD Radeon 610M (RDNA 2, Mesa RADV)",
+  "cpu": "AMD Ryzen 9 7945HX3D (16C/32T Zen 4 X3D)",
+  "arch": "x86_64 (AMD-V KVM, AVX-512)",
+  "driver": "Mesa 26.2.4 RADV (ACO), Vulkan 1.4.354",
+  "kernel": "Linux 7.0 (amdgpu + KVM)",
+  "verification": {
+    "status": "Verified"
+  },
+  "trademarks": [
+    "AMD, Ryzen, and Radeon are trademarks of Advanced Micro Devices, Inc."
+  ],
+  "capabilities": {
+    "verification_status": {
+      "status": "native",
+      "value": "Verified",
+      "detail": "Live kido-vk-worker Metal 3 + 4.0/4.1 compute, graphics, ray query, and HW BC1-BC7 verified with 0 Khronos Validation/SyncVal errors"
+    },
+    "metal_api_level": {
+      "status": "native",
+      "value": "Metal 3 Graphics + Compute",
+      "detail": "Compute, dynamic rendering local-read, ray query, HW BC1-BC7, Wave32 subgroup control, and udmabuf zero-copy verified"
+    },
+    "effective_gpu_family": {
+      "status": "native",
+      "value": "Apple8/Apple9 (Graphics + Compute)",
+      "detail": "Full Vulkan 1.4 + HW ray query + mesh shaders + 64 KB LDS + Wave32; no HW ETC2/ASTC, coop matrix, or bfloat16 on RDNA 2"
+    },
+    "vulkan_driver": {
+      "status": "native",
+      "value": "Mesa 26.2.4 RADV (ACO), Vulkan 1.4",
+      "detail": "Conformance 1.4.5.3 (Vulkan 1.4.354, amdgpu + RADV)"
+    },
+
+    "max_threads_per_tg": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 1024,
+      "value": "1024",
+      "detail": "1024 x 1024 x 1024 compute workgroup"
+    },
+    "max_tg_memory": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 64,
+      "value": "64 KB",
+      "detail": "65,536 bytes LDS maxComputeSharedMemorySize"
+    },
+    "buffer_arg_slots": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 8388606,
+      "value": "31 (HW: 8,388,606)",
+      "detail": "Exceeds Apple2+ direct slot limit"
+    },
+    "max_texture_2d": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 16384,
+      "value": "16,384 px",
+      "detail": "Meets Apple3 to Apple9 (Apple10+ requires 32,768 px)"
+    },
+    "max_viewports": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 16,
+      "value": "16",
+      "detail": "Hardware maxViewports = 16 (meets Apple5+)"
+    },
+    "max_msaa_samples": {
+      "status": "native",
+      "pass_status": "native",
+      "fail_status": "hw_limit",
+      "numeric": 8,
+      "value": "8x",
+      "detail": "1/2/4/8x MSAA in hardware"
+    },
+
+    "function_specialization": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Lowered to Vulkan specialization constants"
+    },
+    "fp16_compute": {
+      "status": "native",
+      "value": "Native FP16",
+      "detail": "shaderFloat16 and storageBuffer16BitAccess = true"
+    },
+    "int8_storage": {
+      "status": "native",
+      "value": "Native Int8, Dot4x8",
+      "detail": "shaderInt8 and storageBuffer8BitAccess = true"
+    },
+    "etc2_astc": {
+      "status": "emulatable",
+      "value": "Software decode",
+      "detail": "RDNA 2 lacks native ETC2/ASTC hardware blocks; RADV supports optional software emulation"
+    },
+    "pvrtc_formats": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "Apple/PowerVR proprietary format"
+    },
+    "int64_math": {
+      "status": "native",
+      "value": "Native Int64",
+      "detail": "shaderInt64 = true"
+    },
+    "indirect_dispatch": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "Backed by vkCmdDispatchIndirect"
+    },
+    "binary_archives": {
+      "status": "software",
+      "value": "Sandboxed AIR to SPIR-V",
+      "detail": "Pure-Rust air2 translator verified against Mesa RADV ACO with 0 Validation/SyncVal errors"
+    },
+    "tessellation": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "tessellationShader = true"
+    },
+    "quad_permute": {
+      "status": "native",
+      "value": "Subgroup 32/64, QUAD",
+      "detail": "kido-vk-worker pins Wave32 via subgroupSizeControl (verified max_err = 0.000000)"
+    },
+    "nonuniform_tg": {
+      "status": "native",
+      "value": "Supported",
+      "detail": "dispatchThreads bounds-clamped in shader/worker"
+    },
+    "apple_tbdr": {
+      "status": "hw_limit",
+      "value": "Unsupported",
+      "detail": "Apple-proprietary TBDR tile memory and raster order groups; uses VK_KHR_dynamic_rendering_local_read"
+    },
+
+    "argument_buffers_t2": {
+      "status": "hw_ready",
+      "value": "BDA and 8M Bindless",
+      "detail": "bufferDeviceAddress, descriptor indexing, and push descriptors (32 max) verified"
+    },
+    "simd_permute_ballot": {
+      "status": "native",
+      "value": "SHUFFLE and BALLOT",
+      "detail": "Hardware Wave32/Wave64 shuffle, relative shuffle, and ballot verified"
+    },
+    "bfloat16": {
+      "status": "emulatable",
+      "value": "Software lowering",
+      "detail": "VK_KHR_shader_bfloat16 = false on RDNA 2; lowered via FP32"
+    },
+    "sparse_textures": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "sparseBinding and sparseResidencyImage2D = true"
+    },
+    "ray_tracing": {
+      "status": "native",
+      "value": "Ray query in HW",
+      "detail": "VK_KHR_ray_query verified live at 87.4 MRays/s (512x512, 0 validation errors)"
+    },
+
+    "simd_reduction": {
+      "status": "native",
+      "value": "ARITHMETIC and VOTE",
+      "detail": "Hardware subgroup arithmetic reductions and clustered ops verified"
+    },
+    "simdgroup_matrix": {
+      "status": "native",
+      "value": "Wave32 shuffle lowering",
+      "detail": "VK_KHR_cooperative_matrix = false on RDNA 2; Wave32 OpGroupNonUniformShuffle verified max_err = 0.000000"
+    },
+    "float_atomics": {
+      "status": "hw_ready",
+      "value": "FP32 CAS / atomics",
+      "detail": "Verified in Metal 4.0/4.1 atomics_tg_and_ballot suite (0 validation errors)"
+    },
+    "acq_rel_atomics": {
+      "status": "native",
+      "value": "Vulkan Memory Model",
+      "detail": "vulkanMemoryModel and deviceScope = true"
+    },
+    "mesh_shading": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "VK_EXT_mesh_shader = true on RDNA 2"
+    },
+    "m4_argument_tables": {
+      "status": "hw_ready",
+      "value": "Bindless descriptor table",
+      "detail": "Mappable via descriptor indexing and bufferDeviceAddress"
+    },
+    "m4_command_allocators": {
+      "status": "emulatable",
+      "value": "Host allocator mapping",
+      "detail": "Implementable in kido-vk-worker over VkCommandPool"
+    },
+    "m4_command_barriers": {
+      "status": "native",
+      "value": "Vulkan sync2 barriers",
+      "detail": "Verified with VK_KHRONOS_VALIDATION_VALIDATE_SYNC=true (0 SyncVal hazards)"
+    },
+    "m4_tensors_ml": {
+      "status": "emulatable",
+      "value": "Compute shader lowering",
+      "detail": "No WMMA cooperative matrix on RDNA 2; Wave32 FP16/FP32 compute kernels verified"
+    },
+    "m4_counter_heaps": {
+      "status": "native",
+      "value": "VkQueryPool timestamps",
+      "detail": "64-bit hardware timestamp queries verified (10.00 ns period)"
+    },
+
+    "simd_rotate": {
+      "status": "native",
+      "value": "ROTATE supported",
+      "detail": "VK_KHR_shader_subgroup_rotate and CLUSTERED = true"
+    },
+    "m4_placement_sparse": {
+      "status": "hw_ready",
+      "value": "Sparse VA present",
+      "detail": "Hardware sparse memory binding supported"
+    },
+    "bc_compression": {
+      "status": "native",
+      "value": "BC1-BC7 in HW",
+      "detail": "textureCompressionBC = true; HW vs SW BC6H/BC7 bit-exact (0.000000 diff)"
+    },
+    "atomics_64bit": {
+      "status": "hw_ready",
+      "value": "Full Int64 atomics",
+      "detail": "Buffer, shared, and image 64-bit integer atomics"
+    },
+    "sampler_minmax": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "samplerFilterMinmax = true"
+    },
+    "depth_bounds": {
+      "status": "hw_ready",
+      "value": "Supported in HW",
+      "detail": "depthBounds = true"
+    },
+    "fp32_denormals": {
+      "status": "hw_ready",
+      "value": "Preserved in HW",
+      "detail": "shaderDenormPreserveFloat32 = true with ACO compiler"
+    },
+
+    "zero_copy_tier": {
+      "status": "native",
+      "value": "udmabuf (Tier 1)",
+      "detail": "Zero-copy udmabuf + VK_EXT_external_memory_dma_buf verified (external_memory_host 4096 B align also present)"
+    },
+    "dma_coherency": {
+      "status": "native",
+      "value": "Hardware DMA coherent",
+      "detail": "dma_coherent=1 verified live on unified memory APU"
+    },
+    "async_pipeline": {
+      "status": "native",
+      "value": "Multi-slot async ring",
+      "detail": "16 async CBs / 2200 dispatches verified with 0 Validation/SyncVal errors"
+    },
+    "hw_timestamps": {
+      "status": "native",
+      "value": "64-bit HW timestamps",
+      "detail": "10.00 ns period via VkQueryPool"
+    },
+    "measured_utilization": {
+      "status": "native",
+      "value": "87.4 MRays/s RT, 0.15 ms warm",
+      "detail": "512x512 ray query 87.4 MRays/s; PBGRA_Xgfc ACO compile 236.6 ms cold / 0.15 ms warm (1,578x)"
+    }
+  }
+}

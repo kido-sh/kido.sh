@@ -169,7 +169,7 @@ nav a[aria-current=page]{font-weight:550}
 
 h1{font-size:clamp(24px,2.8vw,32px);line-height:1.18;letter-spacing:-.03em;font-weight:600;margin:0 0 12px}
 h2{font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:550;margin:0 0 10px;color:var(--fg)}
-.doc-lede{margin:0 0 24px;color:var(--m);font-size:15px;line-height:1.65;max-width:none;text-wrap:pretty;font-weight:400}
+.doc-lede{margin:0 0 24px;color:var(--m);font-size:15px;line-height:1.65;max-width:860px;text-wrap:pretty;font-weight:400}
 .inline-code{background:var(--cs);border:1px solid var(--l);border-radius:4px;padding:1px 5px;font-size:12.5px;color:var(--fg);white-space:nowrap}
 
 /* Restrained inline legend strip */
@@ -203,21 +203,41 @@ h2{font-size:17px;line-height:1.3;letter-spacing:-.015em;font-weight:550;margin:
 .chip-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex-shrink:0}
 .chip-btn.is-board-off .chip-dot{background:var(--m2)}
 
-.tool-action{appearance:none;display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;background:transparent;border:1px solid var(--l);color:var(--m);font-family:inherit;font-size:12px;font-weight:450;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
+.tool-action{appearance:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;background:transparent;border:1px solid var(--l);color:var(--m);font-family:inherit;font-size:12px;font-weight:450;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
 .tool-action:hover{color:var(--fg);border-color:var(--ls);background:var(--cs)}
 .tool-action.is-active{color:var(--fg);border-color:var(--fg);background:var(--cs);font-weight:550}
+.tool-action svg{flex-shrink:0}
 
 .target-note{font-size:12px;color:var(--m2);margin:0}
 
-/* Hairline matrix table */
-.matrix-shell{border:1px solid var(--l);border-radius:10px;background:var(--c);overflow:hidden;margin-bottom:32px}
-.matrix-scroll{overflow:auto;max-height:min(78vh,860px);-webkit-overflow-scrolling:touch}
-table.matrix{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:720px}
-table.matrix col.col-feature{width:290px}
-table.matrix col.col-board{width:285px}
-table.matrix thead th{position:sticky;top:0;z-index:5;background:var(--cs);border-bottom:1px solid var(--ls);padding:13px 16px;text-align:left;vertical-align:middle}
-table.matrix th.col-sticky,table.matrix td.col-sticky{position:sticky;left:0;z-index:4;background:var(--c);border-right:1px solid var(--l)}
-table.matrix thead th.col-sticky{z-index:7;background:var(--cs);border-right:1px solid var(--ls)}
+/* Hairline matrix table + optional desktop expand/drag resize */
+.matrix-stage{position:relative;margin-bottom:32px}
+.matrix-shell{position:relative;border:1px solid var(--l);border-radius:10px;background:var(--c);overflow:visible;margin-bottom:32px;transition:width .22s cubic-bezier(.2,.8,.2,1),margin-left .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.matrix-stage .matrix-shell{margin-bottom:0}
+.matrix-shell.is-widened{z-index:12;box-shadow:0 10px 30px -18px rgba(28,25,23,.24)}
+:root[data-theme=dark] .matrix-shell.is-widened{box-shadow:0 14px 36px -14px rgba(0,0,0,.72)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .matrix-shell.is-widened{box-shadow:0 14px 36px -14px rgba(0,0,0,.72)}}
+.matrix-shell.is-resizing{transition:none;user-select:none}
+.matrix-scroll{overflow:auto;overscroll-behavior:none;overscroll-behavior-x:none;overscroll-behavior-y:none;background:var(--c);max-height:min(82vh,960px);border-radius:9px;-webkit-overflow-scrolling:touch}
+.matrix-resize-handle{position:absolute;top:14px;bottom:14px;width:16px;z-index:15;cursor:ew-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
+.matrix-resize-handle-left{left:-8px}
+.matrix-resize-handle-right{right:-8px}
+.matrix-resize-handle::after{content:"";width:4px;height:44px;border-radius:99px;background:var(--ls);opacity:.42;transition:opacity .15s,background-color .15s,transform .15s}
+.matrix-shell:hover .matrix-resize-handle::after{opacity:.68}
+.matrix-resize-handle:hover::after,.matrix-shell.is-resizing .matrix-resize-handle::after{opacity:1;background:var(--fg);transform:scaleY(1.18)}
+body.is-matrix-resizing{cursor:ew-resize !important;user-select:none !important}
+table.matrix{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+table.matrix col.col-feature{width:236px}
+table.matrix col.col-board{width:244px}
+table.matrix thead th{position:sticky;top:0;z-index:5;background:var(--cs);border-bottom:1px solid var(--ls);box-shadow:0 -2px 0 0 var(--cs),0 1px 0 var(--ls);padding:13px 15px;text-align:left;vertical-align:middle}
+table.matrix th.col-sticky,table.matrix td.col-sticky{position:sticky;left:0;z-index:4;background:var(--c);border-right:1px solid var(--l);box-shadow:-2px 0 0 0 var(--c),6px 0 12px -8px rgba(28,25,23,.14)}
+table.matrix thead th.col-sticky{z-index:7;background:var(--cs);border-right:1px solid var(--ls);box-shadow:-2px -2px 0 0 var(--cs),6px 0 12px -8px rgba(28,25,23,.18),0 1px 0 var(--ls)}
+:root[data-theme=dark] table.matrix th.col-sticky,:root[data-theme=dark] table.matrix td.col-sticky{box-shadow:-2px 0 0 0 var(--c),8px 0 16px -8px rgba(0,0,0,.6)}
+:root[data-theme=dark] table.matrix thead th.col-sticky{box-shadow:-2px -2px 0 0 var(--cs),8px 0 16px -8px rgba(0,0,0,.65),0 1px 0 var(--ls)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) table.matrix th.col-sticky,:root:not([data-theme=light]) table.matrix td.col-sticky{box-shadow:-2px 0 0 0 var(--c),8px 0 16px -8px rgba(0,0,0,.6)}
+  :root:not([data-theme=light]) table.matrix thead th.col-sticky{box-shadow:-2px -2px 0 0 var(--cs),8px 0 16px -8px rgba(0,0,0,.65),0 1px 0 var(--ls)}
+}
 
 /* Minimal draggable board column header */
 th.board-col{cursor:grab;user-select:none;transition:background-color .15s,box-shadow .15s,opacity .15s}
@@ -244,6 +264,7 @@ th.board-col:hover .bh-moves,th.board-col:focus-within .bh-moves{opacity:1}
 
 /* Section banner rows */
 tr.sec-row td{background:var(--cs);border-top:1px solid var(--l);border-bottom:1px solid var(--l);padding:8px 16px;font-size:11.5px;font-weight:550;color:var(--m);text-transform:uppercase;letter-spacing:.06em}
+tr.sec-row td .sec-label{position:sticky;left:16px;display:inline-block}
 tr.sec-row:first-child td{border-top:0}
 tr.sec-row.is-hidden,tr.feat-row.is-hidden{display:none}
 
@@ -300,6 +321,7 @@ table.simple th{background:var(--cs);font-size:11.5px;font-weight:550;color:var(
 table.simple tr:last-child td{border-bottom:0}
 .tbl-title{font-weight:500;color:var(--fg)}
 .tbl-sub{display:block;font-size:12px;color:var(--m2);margin-top:1px}
+.tbl-note{display:block;font-size:12px;color:var(--m);margin-top:3px;line-height:1.45}
 
 /* Footer & Legal Trademark Block */
 footer{padding:24px 0 48px;border-top:1px solid var(--l);color:var(--m);font-size:13px;line-height:1.65}
@@ -307,6 +329,9 @@ footer p{margin:5px 0}
 .trademarks{margin-top:14px;padding-top:14px;border-top:1px solid var(--l);font-size:11.5px;line-height:1.6;color:var(--m2)}
 .trademarks p{margin:4px 0}
 
+@media(max-width:1023px){
+  #toggle-expand,.matrix-resize-handle{display:none !important}
+}
 @media(max-width:960px){
   .docs-layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 0 56px}
   .docs-sidebar{position:static;padding-bottom:16px;border-bottom:1px solid var(--l)}
@@ -340,11 +365,15 @@ var tbody=tbl.querySelector("tbody");
 var apiChipsWrap=document.getElementById("api-chips");
 var famChipsWrap=document.getElementById("family-chips");
 var boardChipsWrap=document.getElementById("board-chips");
+var boardsAllBtn=document.getElementById("boards-all");
 var gapsBtn=document.getElementById("toggle-gaps");
 var diffBtn=document.getElementById("toggle-diff");
+var expandBtn=document.getElementById("toggle-expand");
 var resetBtn=document.getElementById("reset-matrix");
 var emptyDiff=document.getElementById("empty-diff");
 var targetNote=document.getElementById("target-note");
+var matrixStage=document.getElementById("matrix-stage");
+var matrixShell=document.getElementById("matrix-shell");
 
 var STATUS_LABEL={
   native:"Native",
@@ -362,6 +391,73 @@ var activeFamily=0;
 var gapsOnly=false;
 var diffOnly=false;
 var dragId=null;
+var extraLeft=0;
+var extraRight=0;
+var isFullExpanded=false;
+var EDGE_MARGIN=24;
+var MAX_EXPAND_W=2080;
+
+function syncExpandUI(){
+  var widened=(extraLeft>1 || extraRight>1);
+  if(matrixShell)matrixShell.classList.toggle("is-widened",widened);
+  if(expandBtn){
+    expandBtn.classList.toggle("is-active",widened);
+    expandBtn.setAttribute("aria-pressed",String(widened));
+    var lbl=expandBtn.querySelector(".expand-lbl");
+    if(lbl)lbl.textContent=widened?"Default width":"Expand";
+    expandBtn.title=widened
+      ?"Restore default table width"
+      :"Expand table to widescreen width (or drag the left/right edges)";
+  }
+}
+
+function applyMatrixWidth(){
+  if(!matrixStage || !matrixShell)return;
+  var vw=document.documentElement.clientWidth||window.innerWidth||0;
+  if(vw<1024){
+    extraLeft=0;
+    extraRight=0;
+    isFullExpanded=false;
+    matrixShell.style.width="";
+    matrixShell.style.marginLeft="";
+    syncExpandUI();
+    return;
+  }
+  var sr=matrixStage.getBoundingClientRect();
+  var maxL=Math.max(0,Math.floor(sr.left-EDGE_MARGIN));
+  var maxR=Math.max(0,Math.floor(vw-EDGE_MARGIN-sr.right));
+  if(isFullExpanded){
+    var targetW=Math.min(MAX_EXPAND_W,Math.max(sr.width,vw-EDGE_MARGIN*2));
+    var targetL=Math.max(EDGE_MARGIN,Math.floor((vw-targetW)/2));
+    var targetR=Math.min(vw-EDGE_MARGIN,targetL+targetW);
+    extraLeft=Math.max(0,Math.min(maxL,Math.round(sr.left-targetL)));
+    extraRight=Math.max(0,Math.min(maxR,Math.round(targetR-sr.right)));
+  }else{
+    extraLeft=Math.max(0,Math.min(maxL,Math.round(extraLeft)));
+    extraRight=Math.max(0,Math.min(maxR,Math.round(extraRight)));
+  }
+  if(extraLeft<=1 && extraRight<=1){
+    extraLeft=0;
+    extraRight=0;
+    matrixShell.style.width="";
+    matrixShell.style.marginLeft="";
+  }else{
+    matrixShell.style.marginLeft=(-extraLeft)+"px";
+    matrixShell.style.width=(Math.round(sr.width)+extraLeft+extraRight)+"px";
+  }
+  syncExpandUI();
+}
+
+function toggleFullExpand(){
+  if(extraLeft>1 || extraRight>1){
+    extraLeft=0;
+    extraRight=0;
+    isFullExpanded=false;
+  }else{
+    isFullExpanded=true;
+  }
+  applyMatrixWidth();
+}
 
 function applyColumnOrder(){
   var cols=Array.from(colgroup.querySelectorAll("col.col-board"));
@@ -454,6 +550,11 @@ function syncAll(){
       b.classList.toggle("is-board-off",isOff);
       b.setAttribute("aria-pressed",String(!isOff));
     });
+  }
+  if(boardsAllBtn){
+    var allOn=(hidden.size===0);
+    boardsAllBtn.classList.toggle("is-active",allOn);
+    boardsAllBtn.setAttribute("aria-pressed",String(allOn));
   }
 
   /* Dynamic evaluation of threshold limits and Apple target matching */
@@ -684,6 +785,13 @@ if(famChipsWrap){
   });
 }
 
+if(boardsAllBtn){
+  boardsAllBtn.addEventListener("click",function(){
+    hidden.clear();
+    syncAll();
+  });
+}
+
 if(boardChipsWrap){
   boardChipsWrap.querySelectorAll("button[data-board-id]").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -718,6 +826,61 @@ if(diffBtn){
   });
 }
 
+if(expandBtn){
+  expandBtn.addEventListener("click",function(){
+    toggleFullExpand();
+  });
+}
+
+if(matrixShell){
+  matrixShell.querySelectorAll(".matrix-resize-handle").forEach(function(handle){
+    handle.addEventListener("dblclick",function(e){
+      e.preventDefault();
+      toggleFullExpand();
+    });
+    handle.addEventListener("pointerdown",function(e){
+      if(e.button!==0 || !matrixStage)return;
+      var vw=document.documentElement.clientWidth||window.innerWidth||0;
+      if(vw<1024)return;
+      e.preventDefault();
+      var edge=handle.dataset.edge;
+      var startX=e.clientX;
+      var startL=extraLeft;
+      var startR=extraRight;
+      var sr=matrixStage.getBoundingClientRect();
+      var maxL=Math.max(0,Math.floor(sr.left-EDGE_MARGIN));
+      var maxR=Math.max(0,Math.floor(vw-EDGE_MARGIN-sr.right));
+      isFullExpanded=false;
+      matrixShell.classList.add("is-resizing");
+      document.body.classList.add("is-matrix-resizing");
+      if(handle.setPointerCapture){try{handle.setPointerCapture(e.pointerId)}catch(err){}}
+      function onMove(ev){
+        if(edge==="left"){
+          extraLeft=Math.max(0,Math.min(maxL,Math.round(startL+(startX-ev.clientX))));
+        }else{
+          extraRight=Math.max(0,Math.min(maxR,Math.round(startR+(ev.clientX-startX))));
+        }
+        applyMatrixWidth();
+      }
+      function onUp(){
+        matrixShell.classList.remove("is-resizing");
+        document.body.classList.remove("is-matrix-resizing");
+        window.removeEventListener("pointermove",onMove);
+        window.removeEventListener("pointerup",onUp);
+        window.removeEventListener("pointercancel",onUp);
+      }
+      window.addEventListener("pointermove",onMove);
+      window.addEventListener("pointerup",onUp);
+      window.addEventListener("pointercancel",onUp);
+    });
+  });
+  window.addEventListener("resize",function(){
+    if(extraLeft>0 || extraRight>0 || isFullExpanded){
+      applyMatrixWidth();
+    }
+  });
+}
+
 if(resetBtn){
   resetBtn.addEventListener("click",function(){
     order=initialOrder.slice();
@@ -726,6 +889,10 @@ if(resetBtn){
     activeFamily=0;
     gapsOnly=false;
     diffOnly=false;
+    extraLeft=0;
+    extraRight=0;
+    isFullExpanded=false;
+    applyMatrixWidth();
     if(gapsBtn){gapsBtn.classList.remove("is-active");gapsBtn.setAttribute("aria-pressed","false")}
     if(diffBtn){diffBtn.classList.remove("is-active");diffBtn.setAttribute("aria-pressed","false")}
     applyColumnOrder();
@@ -733,6 +900,7 @@ if(resetBtn){
 }
 
 syncAll();
+applyMatrixWidth();
 })();</script>"""
 
 
@@ -914,7 +1082,7 @@ def render_shell(
 <p>kido is open source under the Apache License 2.0.</p>
 <div class="trademarks">
 <p>Trademark notices: {tm_joined} All other trademarks, product names, and trade names are the property of their respective owners.</p>
-<p>Hardware, silicon, and driver names appear strictly for technical identification and interoperability documentation. kido is an independent open-source project and is not affiliated with, endorsed by, or sponsored by any of the above entities.</p>
+<p>Hardware, silicon, and driver names are used for technical identification and interoperability documentation. kido is an independent open-source project.</p>
 </div>
 </footer>
 </div>
@@ -971,11 +1139,14 @@ def render_gpu_page(
         )
     fam_chips = "".join(fam_chips_list)
 
-    board_chips = "".join(
-        f'<button type="button" class="chip-btn is-board-on" data-board-id="{esc(b["id"])}" '
-        f'aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>'
-        f'{esc(b["name"])}</button>'
-        for b in boards
+    board_chips = (
+        '<button type="button" class="chip-btn is-active" id="boards-all" aria-pressed="true">All</button>'
+        + "".join(
+            f'<button type="button" class="chip-btn is-board-on" data-board-id="{esc(b["id"])}" '
+            f'aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>'
+            f'{esc(b["name"])}</button>'
+            for b in boards
+        )
     )
 
     cols_html = ['<col class="col-feature">']
@@ -1022,7 +1193,7 @@ def render_gpu_page(
         sid = esc(sec["id"])
         body_rows.append(
             f'<tr class="sec-row" data-section="{sid}">'
-            f'<td colspan="{total_cols}">{esc(sec["title"])}</td>'
+            f'<td colspan="{total_cols}"><span class="sec-label">{esc(sec["title"])}</span></td>'
             "</tr>"
         )
         for row in sec["rows"]:
@@ -1125,7 +1296,7 @@ def render_gpu_page(
 <span>GPU</span>
 </nav>
 <h1>GPU</h1>
-<p class="doc-lede">Evaluate ARM64 Linux GPUs against Apple's Metal API levels and GPU families inside KidoDarwin micro-VMs over <code class="inline-code">virtio-metal</code> and host Vulkan. Select a target API level and Apple GPU family below to inspect what works today, what the silicon can support later, what can be software-emulated, and where hardware limits apply.</p>
+<p class="doc-lede">Evaluate Linux GPUs against Apple's Metal API levels and GPU families inside KidoDarwin micro-VMs and full macOS (<code class="inline-code">vma2</code>) VMs over <code class="inline-code">virtio-metal</code> and host Vulkan, including Seamless Mode DMA-BUF scanout where supported. Select a target API level, Apple GPU family, or hardware column below to inspect what works today, what the silicon can support later, what can be software-emulated, and where hardware limits apply.</p>
 
 <div class="legend-strip" aria-label="Support legend">
 <div class="legend-items">{"".join(legend_items)}</div>
@@ -1141,6 +1312,7 @@ def render_gpu_page(
 <div class="toolbar-group">
 <button type="button" class="tool-action" id="toggle-gaps" aria-pressed="false">Gaps only</button>
 <button type="button" class="tool-action" id="toggle-diff" aria-pressed="false">Differences only</button>
+<button type="button" class="tool-action" id="toggle-expand" aria-pressed="false" title="Expand table to widescreen width (or drag the left/right edges)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5H2.5V6.5M2.5 3.5L6.5 7.5M10.5 12.5H13.5V9.5M13.5 12.5L9.5 8.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="expand-lbl">Expand</span></button>
 <button type="button" class="tool-action" id="reset-matrix">Reset</button>
 </div>
 </div>
@@ -1159,7 +1331,10 @@ def render_gpu_page(
 </div>
 </div>
 
-<div class="matrix-shell">
+<div class="matrix-stage" id="matrix-stage">
+<div class="matrix-shell" id="matrix-shell">
+<div class="matrix-resize-handle matrix-resize-handle-left" data-edge="left" role="separator" aria-orientation="vertical" aria-label="Drag left edge to widen table" title="Drag left edge to widen table, double-click to expand"></div>
+<div class="matrix-resize-handle matrix-resize-handle-right" data-edge="right" role="separator" aria-orientation="vertical" aria-label="Drag right edge to widen table" title="Drag right edge to widen table, double-click to expand"></div>
 <div class="matrix-scroll">
 <table class="matrix" id="gpu-matrix">
 <colgroup>{"".join(cols_html)}</colgroup>
@@ -1172,11 +1347,17 @@ def render_gpu_page(
 </table>
 </div>
 <div class="empty-diff" id="empty-diff">No rows match the current filter.</div>
+</div>
+</div>
+
+<div class="prose-block">
+<h2>Driver compatibility note</h2>
+<p>Integrated mobile and SBC GPUs have real Vulkan driver quirks, DMA-BUF format and modifier limits, and tighter shared memory budgets compared to discrete desktop GPUs. Hardware and driver compatibility continues to expand across both integrated ARM64 Vulkan drivers and discrete PCIe GPUs.</p>
 </div>"""
 
     return render_shell(
         title="GPU: Supported Linux Hardware | kido",
-        description="Evaluate ARM64 Linux GPUs against Apple Metal API levels and Apple GPU families in kido Darwin micro-VMs.",
+        description="Evaluate Linux integrated and discrete GPUs against Apple Metal API levels and Apple GPU families in KidoDarwin and macOS (vma2) VMs.",
         canonical_path="/docs/linux-hardware/gpu/",
         active_nav="gpu",
         main_html=main_html,
@@ -1185,19 +1366,56 @@ def render_gpu_page(
     )
 
 
+CPU_TABLE_DEFAULTS: dict[str, dict[str, str]] = {
+    "rk3588-mali-g610": {
+        "topology_note": "Auto-pins guest vCPUs to homogeneous Cortex-A76 cluster",
+        "arch_note": "No HW PAuth",
+        "kernel_note": "KidoDarwin native; macOS (vma2) via vma2-xlate EL1 shim",
+    },
+    "rpi5-v3d-7-1": {
+        "title": "Raspberry Pi 5 / CM5",
+        "subtitle": "Raspberry Pi / Broadcom BCM2712",
+        "topology_note": "Recommended: --cpus 3 (desktop) or --cpus 4 (headless)",
+        "arch_note": "54 MHz CNTFRQ auto-scaled to 24 MHz; no HW PAuth",
+        "kernel_note": "KidoDarwin native; macOS (vma2) via vma2-xlate EL1 shim",
+    },
+    "gb10": {
+        "title": "NVIDIA GB10",
+        "subtitle": "NVIDIA (DGX Spark class)",
+        "topology_note": "20-core Grace Blackwell SoC",
+        "arch_note": "HW PAuth, 40-bit IPA, PMUv3, 16 KiB granule (TGran16)",
+        "kernel_note": "KidoDarwin verified (community probe)",
+    },
+}
+
+
 def render_cpu_page(
     boards: list[dict[str, Any]], trademarks: list[str]
 ) -> str:
     rows_html = []
     for b in boards:
+        if not b.get("include_in_cpu_table", True):
+            continue
+        meta = dict(CPU_TABLE_DEFAULTS.get(b["id"], {}))
+        meta.update(b.get("cpu_meta", {}))
+        title = meta.get("title", b["name"])
+        subtitle = meta.get("subtitle", b["vendor"])
+        topo_note = meta.get("topology_note", "")
+        arch_note = meta.get("arch_note", "")
+        kernel_note = meta.get("kernel_note", "")
+
         ver_status = b["verification"]["status"]
         ver_cls = "st-native" if ver_status.lower() == "verified" else "st-hw_ready"
+        topo_note_html = f'<span class="tbl-note">{esc(topo_note)}</span>' if topo_note else ""
+        arch_note_html = f'<span class="tbl-note">{esc(arch_note)}</span>' if arch_note else ""
+        kernel_note_html = f'<span class="tbl-note">{esc(kernel_note)}</span>' if kernel_note else ""
+
         rows_html.append(
             "<tr>"
-            f'<td><span class="tbl-title">{esc(b["name"])}</span><span class="tbl-sub">{esc(b["vendor"])}</span></td>'
-            f'<td><code>{esc(b["cpu"])}</code></td>'
-            f'<td><code>{esc(b["arch"])}</code></td>'
-            f'<td>{esc(b["kernel"])}</td>'
+            f'<td><span class="tbl-title">{esc(title)}</span><span class="tbl-sub">{esc(subtitle)}</span></td>'
+            f'<td><code>{esc(b["cpu"])}</code>{topo_note_html}</td>'
+            f'<td><code>{esc(b["arch"])}</code>{arch_note_html}</td>'
+            f'<td>{esc(b["kernel"])}{kernel_note_html}</td>'
             f'<td><span class="st {ver_cls}"><span class="st-dot" aria-hidden="true"></span>{esc(ver_status)}</span></td>'
             "</tr>"
         )
@@ -1210,12 +1428,13 @@ def render_cpu_page(
 <span>CPU</span>
 </nav>
 <h1>CPU</h1>
-<p class="doc-lede">CPU-only KidoDarwin micro-VMs on ARM64 Linux require hardware virtualization (<code class="inline-code">/dev/kvm</code>) and do not require a supported GPU. For Metal acceleration, see <a href="/docs/linux-hardware/gpu/">GPU</a>.</p>
+<p class="doc-lede">KidoDarwin micro-VMs and headless macOS (<code class="inline-code">vma2</code>) VMs on ARM64 Linux require hardware virtualization (<code class="inline-code">/dev/kvm</code>) and do not require a supported GPU. For Metal acceleration and Seamless Mode display support, see <a href="/docs/linux-hardware/gpu/">GPU</a>.</p>
 
 <div class="prose-block">
 <h2>Requirements</h2>
-<p>kido boots Darwin guests on ARM64 Linux through its Rust KVM VMM (<code class="inline-code">kido-vmm</code>). Hosts must expose <code class="inline-code">/dev/kvm</code> at EL2 with GICv2 or GICv3 interrupt controller support.</p>
-<p>On hybrid big.LITTLE SoCs such as RK3588, <code class="inline-code">kido-vmm</code> automatically pins guest vCPUs to a homogeneous performance cluster so XNU observes uniform MIDR and cache geometry across cores.</p>
+<p>kido boots KidoDarwin and macOS (<code class="inline-code">vma2</code>) guests on ARM64 Linux through its Rust KVM VMM (<code class="inline-code">kido-vmm</code>). Hosts must expose <code class="inline-code">/dev/kvm</code> at EL2 with GICv2 or GICv3 interrupt controller support and hardware 16 KiB guest page granule support (<code class="inline-code">TGran16</code>).</p>
+<p>On hybrid big.LITTLE SoCs, <code class="inline-code">kido-vmm</code> pins guest vCPUs to a homogeneous performance cluster so XNU observes uniform MIDR and cache geometry. On heterogeneous 8P+4E boards where CPU 0 is a P-core (such as CIX P1), <code class="inline-code">--cpus 7 --pin-cpus auto</code> reserves CPU 0 and the 4 E-cores for Linux host IRQs, VMM I/O, and <code class="inline-code">kido-vk-worker</code>.</p>
+<p>ARMv8.5+ and ARMv9 hosts with hardware Pointer Authentication (CIX P1, Apple M6 bare-metal Linux, NVIDIA GB10) boot both KidoDarwin and full macOS (<code class="inline-code">vma2</code>) guests directly. ARMv8.2 non-PAuth boards (RK3588, Raspberry Pi 5) run KidoDarwin directly and use the open-source <code class="inline-code">vma2-xlate</code> EL1 shim (<code class="inline-code">--vma2-el1-shim</code>) for full <code class="inline-code">vma2</code> macOS 27 VMs. See the <a href="https://github.com/kido-sh/kido/blob/main/docs/vma2-linux-arm64.md">ARM64 Linux macOS (vma2) guide</a> for build and launch details.</p>
 </div>
 
 <div class="matrix-shell">
@@ -1225,8 +1444,8 @@ def render_cpu_page(
 <tr>
 <th>Board / SoC</th>
 <th>CPU Topology</th>
-<th>Architecture</th>
-<th>Kernel</th>
+<th>Architecture &amp; Timer</th>
+<th>Kernel / Runtime</th>
 <th>Status</th>
 </tr>
 </thead>
@@ -1239,7 +1458,7 @@ def render_cpu_page(
 
     return render_shell(
         title="CPU: Supported Linux Hardware | kido",
-        description="Verified ARM64 Linux CPU and KVM platforms for kido Darwin micro-VMs.",
+        description="Verified ARM64 Linux CPU and KVM platforms for KidoDarwin micro-VMs and macOS (vma2) VMs.",
         canonical_path="/docs/linux-hardware/cpu/",
         active_nav="cpu",
         main_html=main_html,
@@ -1270,20 +1489,20 @@ def render_hardware_hub(trademarks: list[str]) -> str:
 <span>Supported Linux Hardware</span>
 </nav>
 <h1>Supported Linux Hardware</h1>
-<p class="doc-lede">Verified ARM64 Linux hosts for running KidoDarwin micro-VMs via KVM and optional host Vulkan GPU acceleration.</p>
+<p class="doc-lede">Verified ARM64 Linux hosts for running KidoDarwin micro-VMs and full macOS (<code class="inline-code">vma2</code>) VMs via KVM, with optional host Vulkan GPU acceleration and Wayland Seamless Mode. For single-node macOS setup on ARM64 Linux, see the <a href="https://github.com/kido-sh/kido/blob/main/docs/vma2-linux-arm64.md">ARM64 Linux macOS (vma2) guide</a> and <a href="https://github.com/kido-sh/kido/blob/main/POLICY.md">POLICY.md</a>.</p>
 
 <div class="hw-list">
 <a class="hw-row" href="/docs/linux-hardware/cpu/">
 <div>
 <p class="hw-row-title">CPU</p>
-<p class="hw-row-desc">KVM, ARMv8/ARMv9, GICv2/GICv3, and hybrid big.LITTLE support for Darwin micro-VMs.</p>
+<p class="hw-row-desc">KVM, ARMv8/ARMv9, GICv2/GICv3, hardware PAuth, timer scaling, and big.LITTLE pinning for KidoDarwin micro-VMs and macOS (vma2) VMs.</p>
 </div>
 <span class="hw-row-arrow" aria-hidden="true">&rarr;</span>
 </a>
 <a class="hw-row" href="/docs/linux-hardware/gpu/">
 <div>
 <p class="hw-row-title">GPU</p>
-<p class="hw-row-desc">Apple Metal API level and GPU family capability matrix for ARM64 Linux GPUs.</p>
+<p class="hw-row-desc">Apple Metal API level, GPU family capability matrix, and Seamless Mode DMA-BUF support across ARM64 Linux integrated and discrete Vulkan GPUs.</p>
 </div>
 <span class="hw-row-arrow" aria-hidden="true">&rarr;</span>
 </a>
@@ -1293,15 +1512,15 @@ def render_hardware_hub(trademarks: list[str]) -> str:
 <h2 id="probe-heading">Check your board</h2>
 <p>Run the standalone hardware probe on any ARM64 Linux host to inspect KVM, GIC, Vulkan compute limits, zero-copy memory tiers, and DMA coherency without installing kido.</p>
 <div class="cmd-bar">
-<code>curl -fsSL https://kido.sh/probe.sh | sh</code>
-<button type="button" class="copy-btn" data-copy="curl -fsSL https://kido.sh/probe.sh | sh" aria-label="Copy probe command">Copy</button>
+<code>curl -fsSL https://kido.sh/probe.sh | sh -s -- --json</code>
+<button type="button" class="copy-btn" data-copy="curl -fsSL https://kido.sh/probe.sh | sh -s -- --json" aria-label="Copy probe command">Copy</button>
 </div>
-<p class="probe-note">Verifies the release signature and SHA-256 before running and leaves nothing installed. Append <code class="inline-code">-s -- --json</code> to export a board capability JSON record, or run <code class="inline-code">kido probe</code> if kido is already installed.</p>
+<p class="probe-note">Verifies the release signature and SHA-256 before running and leaves nothing installed. Drop <code class="inline-code">-s -- --json</code> for a concise terminal summary, or run <code class="inline-code">kido probe</code> if kido is already installed. Testing a new ARM64 board or discrete PCIe GPU? Submit your probe JSON record in <a href="https://github.com/kido-sh/kido.sh">kido-sh/kido.sh</a> or open a board quirk PR via <a href="https://github.com/kido-sh/kido/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
 </section>"""
 
     return render_shell(
         title="Supported Linux Hardware | kido",
-        description="Verified ARM64 Linux CPU and GPU support for kido Darwin micro-VMs.",
+        description="Verified ARM64 Linux CPU and GPU support for KidoDarwin micro-VMs and macOS (vma2) VMs with host Vulkan GPU acceleration and Seamless Mode.",
         canonical_path="/docs/linux-hardware/",
         active_nav="linux-hardware",
         main_html=main_html,
